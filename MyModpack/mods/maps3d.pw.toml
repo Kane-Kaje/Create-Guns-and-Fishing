@@ -12,7 +12,6 @@ x-prismlauncher-version-number = 'maps3d_1.2.5-1.21.1-neoforge.jar'
 hash = '0ff75e23c279d3c8a8f453ca13260af01175c4d6'
 hash-format = 'sha1'
 mode = 'metadata:curseforge'
-url = ''
 
 [update.curseforge]
 file-id = 10086089

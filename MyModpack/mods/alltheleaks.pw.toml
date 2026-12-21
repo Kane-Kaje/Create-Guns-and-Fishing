@@ -12,7 +12,6 @@ x-prismlauncher-version-number = 'alltheleaks-1.1.16+1.21.1-neoforge.jar'
 hash = '216772b6278e0d99208517a9207721318903f1e5'
 hash-format = 'sha1'
 mode = 'metadata:curseforge'
-url = ''
 
 [update.curseforge]
 file-id = 9498307

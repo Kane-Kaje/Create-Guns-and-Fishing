@@ -12,7 +12,6 @@ x-prismlauncher-version-number = 'MerchantOrders-NeoForge-1.21.1-1.4.0.jar'
 hash = '2f41ff914d5cee70c965152278d6d675a246ad03'
 hash-format = 'sha1'
 mode = 'metadata:curseforge'
-url = ''
 
 [update.curseforge]
 file-id = 10278071

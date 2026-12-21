@@ -11,7 +11,6 @@ x-prismlauncher-version-number = 'Framework 0.13.11'
 hash = 'e46eb138fbb13a12f37154fb4ec407d64b326475'
 hash-format = 'sha1'
 mode = 'metadata:curseforge'
-url = ''
 
 [update.curseforge]
 file-id = 7530361

@@ -1169,7 +1169,7 @@ metafile = true
 
 [[files]]
 file = "mods/alltheleaks.pw.toml"
-hash = "d17693e84b7a38be1ee46a9dcbed2b332a5f34eec70b0a48f7456235a26f0c87"
+hash = "ee41b84247c6a474d51c30157f35d0be388bc4e09cc138682dcb8198ccd4c99e"
 metafile = true
 
 [[files]]
@@ -1484,7 +1484,7 @@ metafile = true
 
 [[files]]
 file = "mods/framework.pw.toml"
-hash = "98155e8e5f3bce61731a38823d1674ce0bf71caff59ac667b97bcfd54f5f8d0e"
+hash = "d81ccb90725ddd3be0f5b49fdcd3bf496cb7ad360864a5f42bbf9780f94b7272"
 metafile = true
 
 [[files]]
@@ -1514,7 +1514,7 @@ metafile = true
 
 [[files]]
 file = "mods/goblin-traders.pw.toml"
-hash = "64daad355ae8322b0b4506d5b7932d65a1f2d3328e0eb252d17c3560c8d12faf"
+hash = "621ef25521d9ddd723e59a0121e5da81100eef10d5e687bbcff937854cc8ef43"
 metafile = true
 
 [[files]]
@@ -1614,12 +1614,12 @@ metafile = true
 
 [[files]]
 file = "mods/maps3d.pw.toml"
-hash = "15e839d93a5aa5ad9ab979476f7308c5e8dd6e00b35d8b5132e04967f8fc0772"
+hash = "f9ef7e8bd20923385f151ff1e3a1734d1542b6f677ab86f7a2a8bab8548a264b"
 metafile = true
 
 [[files]]
 file = "mods/merchant-orders.pw.toml"
-hash = "b5526ce0764ee525e1967dd10bd925591fce97efb524f519d9e596d67883741a"
+hash = "f95fd4cbe7573241b4a6f75f333dd3babc8d475f22667089ddf437ad79599d26"
 metafile = true
 
 [[files]]

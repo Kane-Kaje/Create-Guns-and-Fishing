@@ -11,7 +11,6 @@ x-prismlauncher-version-number = 'Goblin Traders 1.11.2'
 hash = '4507faefb977321b598daa3fb35d7e1a9a03eb80'
 hash-format = 'sha1'
 mode = 'metadata:curseforge'
-url = ''
 
 [update.curseforge]
 file-id = 6427515
