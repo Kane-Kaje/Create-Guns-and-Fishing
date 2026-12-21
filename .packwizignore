@@ -1,0 +1,13 @@
+*.bak
+*.mrpack
+packwiz.exe
+structurify_backup_*.json
+**/last-world-panorama/screenshots/
+**/spark/tmp/
+**/spark/tmp-client/
+options.txt
+servers.dat
+logs/
+crash-reports/
+screenshots/
+saves/
