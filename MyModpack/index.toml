@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "TEST TXT TEXT.txt"
+hash = "c93dcd4c6cd1c087c6f18ceb3680d63e38783283e94e245f3a8492cf7ccc24cf"
+
+[[files]]
 file = "config/DistantHorizons.toml"
 hash = "38c70a674f962fc621da1f168f11b2a5e493890c6452e9f0c17c90221b693d16"
 
