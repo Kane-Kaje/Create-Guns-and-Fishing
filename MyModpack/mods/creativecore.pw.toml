@@ -1,0 +1,19 @@
+filename = 'CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar'
+name = 'CreativeCore'
+side = 'both'
+x-prismlauncher-dependencies = []
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '2.13.59'
+
+[download]
+hash = '4e37c7729a0d01e937a61ef328a851d14d4c397f27419328a50ce5eaa110155fe72a2eb54bc03060ffe735e671b40213996dde4394338de3dfbc2673b533ed86'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/OsZiaDHq/versions/Z1K0Wxbf/CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar'
+
+[update.modrinth]
+mod-id = 'OsZiaDHq'
+version = 'Z1K0Wxbf'

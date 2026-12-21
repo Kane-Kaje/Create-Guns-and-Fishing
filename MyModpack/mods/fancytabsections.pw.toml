@@ -1,0 +1,19 @@
+filename = 'fancytabsections-6.2.1-NEOFORGE-1.21.1.jar'
+name = 'Fancy Tab Sections'
+side = 'both'
+x-prismlauncher-dependencies = []
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '6.2.1-NEOFORGE-1.21.1'
+
+[download]
+hash = '2a1a33794e7677f9bf259e3ef38bfaa895fbaf86491125628f27d0f3964e70fdc1a10c39829fb0453500f15b328f7a2a3ce4a347d67ceb7ee56ca6f06ef7d6cc'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/K0NYarUG/versions/Nfh3zmbE/fancytabsections-6.2.1-NEOFORGE-1.21.1.jar'
+
+[update.modrinth]
+mod-id = 'K0NYarUG'
+version = 'Nfh3zmbE'

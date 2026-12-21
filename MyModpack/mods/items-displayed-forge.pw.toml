@@ -1,0 +1,19 @@
+filename = 'ItemsDisplayed-NeoForge-2.0.10.jar'
+name = 'Items Displayed [NeoForge]'
+side = 'both'
+x-prismlauncher-dependencies = []
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '2.0.10'
+
+[download]
+hash = '9a5e08585281841b67c7a45aa20e9a12a4c3d49f0b7329773db2cf5e6b2a4c80d2895850ccd6ad77e8333840c2d0602780963c52f145711d2856c0915bc07d97'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/PuR4vDBo/versions/8ZZWElcA/ItemsDisplayed-NeoForge-2.0.10.jar'
+
+[update.modrinth]
+mod-id = 'PuR4vDBo'
+version = '8ZZWElcA'

@@ -1,0 +1,38 @@
+filename = 'advancementframes-1.21-2.3.2-neoforge.jar'
+name = 'Advancement Frames'
+side = 'both'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '1.21-2.3.2'
+
+[download]
+hash = 'd4220bfbb06db0adf0dd981ba53243086f406241883c09e7772e6c16176f0dec640bdbb2ed033efa0207f263f38006baea27e86c68a4fb54a686f481153b6ea8'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/zUBn5hHr/versions/i2xap7tZ/advancementframes-1.21-2.3.2-neoforge.jar'
+
+[update.modrinth]
+mod-id = 'zUBn5hHr'
+version = 'i2xap7tZ'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'twkfQtEc'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'u6dRKJwZ'
+type = 'OPTIONAL'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'LNytGWDc'
+type = 'OPTIONAL'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'fRiHVvU7'
+type = 'OPTIONAL'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'nfn13YXA'
+type = 'OPTIONAL'

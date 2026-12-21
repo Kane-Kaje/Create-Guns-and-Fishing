@@ -1,0 +1,19 @@
+filename = 'keepsomemoddedinventory-1.6.jar'
+name = 'Keep Some Modded Inventory'
+side = "both"
+x-prismlauncher-dependencies = []
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1', '1.21.2', '1.21.3', '1.21.4', '1.21.5', '1.21.6', '1.21.7', '1.21.8', '1.21.9', '1.21.10', '1.21.11' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '1.6'
+
+[download]
+hash = '44741fcafd9cf764dbca46221a5fe8d720e3e63423c20e8f8cd0074a8b0bd1875540c22248fce8257940ee51acc5a0141dec58b003d4d493b1c89a3ac0b6af9a'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/2b524hUn/versions/MmWqFDJv/keepsomemoddedinventory-1.6.jar'
+
+[update.modrinth]
+mod-id = '2b524hUn'
+version = 'MmWqFDJv'

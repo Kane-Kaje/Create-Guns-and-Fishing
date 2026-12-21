@@ -1,0 +1,194 @@
+// ### THE MOD REQUIRES A RESTART OF THE GAME TO APPLY CHANGES ###
+{
+  // this is the main spread factor (default is 2)
+  //
+  // tips: a spread factor can be a decimal number (such as 2.5)
+  //       a spread factor of 2 means all structure's placements are not modified (useful if you want to use only custom spread factors)
+  //       a spread factor above 2 means all structures are rarer
+  //       a spread factor below 2 means all structures are more common
+  //       a spread factor of 0 disables all structures entirely
+  "spreadFactor": 1.5,
+
+  // Some structure mods/datapacks do not specify a custom salt or use the same salt for all their structures, which might cause structure overlap.
+  // Enabling this is supposed to reduce this phenomenon, as all structure sets will have their own salt, hashed from their id.
+  // If unsure, leave this enabled.
+  "idBasedSalt": true,
+
+  // this is a list of custom spread factors
+  "customSpreadFactors": [
+    // example of the mansion being doubled in rarity (the mod's default)
+    {
+      "structure": "minecraft:mansion",
+      "factor": 1.6
+    },
+	
+	{
+      "structure": "minecraft:villages",
+      "factor": 1.3
+    },
+	
+	{
+		"structure": "betterstrongholds:stronghold",
+		"factor": 1.1
+	},
+	
+	{
+  "structure": "ancient_remnants:cherry_monument",
+  "factor": 1.2//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "ancient_remnants:coniferous_monument",
+  "factor": 1.2//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "ancient_remnants:hunter_monolith",
+  "factor": 1.2//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "ancient_remnants:oakwood_monument",
+  "factor": 1.2//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "ancient_remnants:sentinel_monolith",
+  "factor": 1.2//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "ancient_remnants:warrior_monolith",
+  "factor": 1.2//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "deeperdarker:ancient_temples",
+  "factor": 1.2//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:chocolate_pit",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:create_bastion",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:create_copper_statue",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:create_dungeon_base",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:create_ruined_castle",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:createairdrop",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:createcontainer",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:createcushercrane",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:createdesertwell",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:createfluidtank",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:createhouse",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:createlittleman",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:createlosttrainstation",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:createminiskyvillage",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:createmonsterroom",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:createoldruine",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:createpickaxestatue",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:createwitchhut",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:crimsite_tower",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:darkcastle",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:deadlordshouse",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:honey_pit",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:minetrain",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:obsidiantemple",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:pillager_boat",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:pillagersteampunkairship",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:towerofochrum",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+{
+  "structure": "create_structures_arise:windmill",
+  "factor": 1.6//REPLACE WITH YOUR CUSTOM SPREADING FACTOR HERE
+},
+	
+	
+	
+    // add the structures you want to modify in the format:
+    // (don't forget to remove "//", and use dots for decimal numbers)
+    //
+    // {
+    //     "structure": "namespace:structure_name",
+    //     "factor": number
+    // },
+    //
+    // where "structure" is a structure_set or the name of a structure
+    // /!\ if you put the name of a structure, all structures in its set will be modified
+    // (example: "minecraft:village_plains" will modify all structures in the "villages" set)
+    // see https://minecraft.wiki/w/Tutorials/Custom_structures#Structure_Set for more info
+    //
+    // tip: you can dump all structure sets in a file by running the custom command /dumpstructuresets
+    // tip: the same spread factors rules apply here (set to 0 to disable said structure)
+  ]
+}

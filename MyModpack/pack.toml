@@ -1,0 +1,13 @@
+name = "Create Guns and fishing"
+author = "Kaje"
+version = "1.0.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "bd203431cb796dbc91ec37d825833bb3074cd713e01fac03dd62f61245ba21a2"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.268"

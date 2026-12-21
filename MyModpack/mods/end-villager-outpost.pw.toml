@@ -1,0 +1,19 @@
+filename = 'end_villager_outpost-1.0.0-neoforge-1.21.1.jar'
+name = 'End Villager Outpost'
+side = 'both'
+x-prismlauncher-dependencies = []
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '1.0.0'
+
+[download]
+hash = '016f8647f0f0760ac30af3a486eb4329b1d3a641b9ae79cfb313c45bf56a9cab97473557d03bb1da69416115a1740c2a572244a03e85eba96694d9f1d7bc0dfc'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/J90dLs0h/versions/R7n8tG3L/end_villager_outpost-1.0.0-neoforge-1.21.1.jar'
+
+[update.modrinth]
+mod-id = 'J90dLs0h'
+version = 'R7n8tG3L'

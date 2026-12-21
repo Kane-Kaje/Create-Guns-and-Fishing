@@ -1,0 +1,56 @@
+[feedback]
+	#Where a player sees why something was refused, and the notices other mods send through the lib: ACTION_BAR, CHAT, TITLE, or NONE to say nothing
+	#Allowed Values: ACTION_BAR, CHAT, TITLE, NONE
+	channel = "ACTION_BAR"
+	#Shortest time between two refusal messages to the same player, in milliseconds. Each kind of notice counts on its own. 0 sends every message
+	# Default: 1000
+	# Range: 0 ~ 60000
+	message_gap_ms = 1000
+
+[enter]
+	#How often a standing player is checked against areas they may not enter, in ticks. Moving into another chunk or dimension is always checked right away
+	# Default: 10
+	# Range: 1 ~ 200
+	check_ticks = 10
+	#Stop players at the edge of an area they may not enter, like at a wall, when the mod behind the area gives walls. Off leaves only the check above, which moves them back out
+	soft_walls = true
+	#How long a player's walls are kept before they are asked for again, in ticks. Moving into another chunk or dimension always asks again
+	# Default: 10
+	# Range: 1 ~ 200
+	wall_ticks = 10
+
+[flight]
+	#How long a player, or the mount they ride, may hang in the air with nothing holding them up before a mod that limits flight is asked about it, in ticks. Raise it if slime bounces, bubble columns or wind charges get refused as flight
+	# Default: 20
+	# Range: 10 ~ 200
+	hover_ticks = 20
+
+[items]
+	#How often held and worn items are checked against what a player may hold or wear, and worn down when a mod makes them wear over time, in ticks. A changed hand or armor slot is always checked right away, but wear only comes on this timer
+	# Default: 20
+	# Range: 1 ~ 200
+	check_ticks = 20
+
+[bypass]
+	#Permission level a player needs to turn on /restrictions bypass and to keep it on. 2 is the command block and gamemaster level, 4 is a full op, 0 lets everyone. Only mods that honor the toggle let a bypassing player through
+	# Default: 2
+	# Range: 0 ~ 4
+	permission_level = 2
+
+[party]
+	#Where teams come from for the mods that ask the lib who is in a team. auto takes Ember's Teams and Claims teams, then FTB Teams, then a team mod another mod offers for auto, then vanilla scoreboard teams, the first one installed. Or name one by id: embersteamsandclaims:teams, embersrestrictionslib:ftb_teams, embersrestrictionslib:scoreboard, embersrestrictionslib:solo for everyone on their own, or an id another mod registers. An id nothing registers falls back to auto
+	provider = "auto"
+
+[decay]
+	#Most blocks that can decay at once in one dimension, for the mods that make blocks crack and break over time. A mod asking for more past this is refused. 0 lets nothing new start decaying, blocks already decaying still finish. A mod that caps its own blocks can leave them out of this count
+	# Default: 4096
+	# Range: 0 ~ 65536
+	max_tracked = 4096
+	#How often every decaying block near a player is sent again, in ticks, so cracks that are not changing stay on screen. Keep it under 400, where the client drops cracks it stopped hearing about
+	# Default: 300
+	# Range: 20 ~ 380
+	broadcast_interval = 300
+	#How far from a decaying block a player sees its cracks, in blocks. A player walking into or out of range is caught within half a second
+	# Default: 48
+	# Range: 8 ~ 128
+	crack_range = 48

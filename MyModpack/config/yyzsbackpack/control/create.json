@@ -1,0 +1,40 @@
+{
+  "controlPoss": {
+    "ToolboxScreen": [
+      [
+        140,
+        161
+      ]
+    ],
+    "SchematicannonScreen": [
+      [
+        169,
+        157
+      ]
+    ],
+    "StockKeeperCategoryScreen": [
+      [
+        150,
+        102
+      ]
+    ],
+    "RedstoneRequesterScreen": [
+      [
+        137,
+        138
+      ]
+    ],
+    "SchematicTableScreen": [
+      [
+        170,
+        103
+      ]
+    ],
+    "PackagePortScreen": [
+      [
+        170,
+        104
+      ]
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+filename = 'selling_bin-2.0-NEOFORGE-1.21.1.jar'
+name = "wd's Selling Bin"
+side = "both"
+x-prismlauncher-dependencies = []
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '2.0-NEOFORGE-1.21.1'
+
+[download]
+hash = '01c77922d1da33620771586a56996f5e762698276c1cc1dacdd40422c7e2916272d162a1f148129ce7bd148b6c41a32ef5ef2c2398423b72ca5cb01a8cc93a34'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/niDbB1Li/versions/lJNLVw8K/selling_bin-2.0-NEOFORGE-1.21.1.jar'
+
+[update.modrinth]
+mod-id = 'niDbB1Li'
+version = 'lJNLVw8K'

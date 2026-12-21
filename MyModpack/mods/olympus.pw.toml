@@ -1,0 +1,19 @@
+filename = 'olympusmythology-neoforge-1.21.1-1.1.4.jar'
+name = 'Olympus'
+side = "both"
+x-prismlauncher-dependencies = []
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '1.1.4'
+
+[download]
+hash = '222a3e4c1178036b05732576702de879d9fc683784ebb323780e67c83cb49b8734eed8b257a8d815a3da3762fc118f3ff9c262e3cb55be10d44beb8c8cb6ae92'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/27dey9Ta/versions/mAsIyPTw/olympusmythology-neoforge-1.21.1-1.1.4.jar'
+
+[update.modrinth]
+mod-id = '27dey9Ta'
+version = 'mAsIyPTw'

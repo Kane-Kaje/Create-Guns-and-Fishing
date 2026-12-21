@@ -1,0 +1,69 @@
+[hud]
+	#How to announce entering a claim: TITLE, ACTIONBAR, CHAT or OFF
+	#Allowed Values: TITLE, ACTIONBAR, CHAT, OFF
+	enter_mode = "ACTIONBAR"
+	#Show party members glowing through walls when the server allows it
+	show_teammate_glow = true
+	#Say once in chat how to open the claim map and the party screen
+	key_hint = false
+
+[map]
+	#Fill opacity of claims on the claim map and map mods
+	# Default: 0.44999998807907104
+	# Range: 0.05 ~ 1.0
+	opacity = 0.44999998807907104
+	#Draw an outline around each party's claims
+	outlines = true
+	#Chunks shown around the player in the claim map screen. Cells shrink to fit, and a small screen shows fewer chunks when the radius still does not fit
+	# Default: 15
+	# Range: 4 ~ 30
+	radius = 15
+	#Mark force loaded chunks on maps
+	show_forceloads = true
+	#Show claims on Xaero's Minimap
+	xaero_minimap = true
+	#Show claims on Xaero's World Map
+	xaero_world_map = true
+	#Show claims on JourneyMap
+	journeymap = true
+
+[borders]
+	#Chunks around the player whose claim borders are drawn in the world
+	# Default: 4
+	# Range: 1 ~ 12
+	radius = 4
+	#Seconds to show borders after a nearby claim changes, 0 to only show them when toggled
+	# Default: 5
+	# Range: 0 ~ 60
+	flash_seconds = 5
+	#How claim borders look in the world: GRID, CORNERS for a post at every chunk corner, or WALLS for see-through walls
+	#Allowed Values: GRID, CORNERS, WALLS
+	style = "GRID"
+	#Height of the borders in blocks, starting 3 below your feet. Use the world height or more for posts that reach the sky
+	# Default: 10
+	# Range: 1 ~ 4064
+	height = 10
+	#Fill opacity of the WALLS style, 0 for only the outlines
+	# Default: 0.25
+	# Range: 0.0 ~ 1.0
+	wall_opacity = 0.25
+
+[icons]
+	#Show a head icon with name and distance where each party member is, through walls and from any distance, when the server shares locations
+	show_icons = true
+	#Size of the teammate icons on screen, 1 shows the name about as big as chat text at GUI scale 2
+	# Default: 1.0
+	# Range: 0.25 ~ 4.0
+	icon_scale = 0.25
+	#Hide the icon of a party member closer than this many blocks, where you see the player itself
+	# Default: 16
+	# Range: 0 ~ 1024
+	min_distance = 16
+	#Hide the icon of a party member farther than this many blocks, 0 for no limit
+	# Default: 0
+	# Range: 0 ~ 1000000
+	max_distance = 0
+	#Show the player's name above the icon
+	show_names = true
+	#Show how many blocks away the player is below the icon
+	show_distance = true

@@ -1,0 +1,34 @@
+filename = 'betterflight-neoforge-1.0.2.jar'
+name = 'Better Flight Revived'
+side = 'both'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '1.0.2+neoforge'
+
+[download]
+hash = '00eee07d3d4474217f5e65ccb92e75c2b7fd39c50886c4f53c82a0c817cf519ad5694c6c4173669483b7ca7430c23db2798838547506981f214a85e298766654'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/rfnJO0zi/versions/CY2Mrq3n/betterflight-neoforge-1.0.2.jar'
+
+[update.modrinth]
+mod-id = 'rfnJO0zi'
+version = 'CY2Mrq3n'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'vvuO3ImH'
+type = 'OPTIONAL'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'o4TtgIhD'
+type = 'OPTIONAL'
+
+[[x-prismlauncher-dependencies]]
+addonId = '1eAoo2KR'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'lhGA9TYQ'
+type = 'REQUIRED'

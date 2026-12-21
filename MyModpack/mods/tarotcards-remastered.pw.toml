@@ -1,0 +1,26 @@
+filename = 'tarotcards-2.3.5-neoforge-1.21.1.jar'
+name = 'TarotCards: Remastered'
+side = 'both'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '2.3.5+neoforge'
+
+[download]
+hash = '8c0e4643dc597ed9da82249209253f68d0de463a8571e0df75a0885c6e27aad50a68365dbfef257416f420d5046b0f5f5868139204284b68e45b60a6c748e259'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/haEej4hJ/versions/wOCHlHK0/tarotcards-2.3.5-neoforge-1.21.1.jar'
+
+[update.modrinth]
+mod-id = 'haEej4hJ'
+version = 'wOCHlHK0'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'vvuO3ImH'
+type = 'OPTIONAL'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'hYykXjDp'
+type = 'REQUIRED'

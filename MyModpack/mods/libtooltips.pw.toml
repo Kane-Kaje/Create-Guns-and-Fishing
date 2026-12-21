@@ -1,0 +1,19 @@
+filename = 'libtooltips-4.0-NEOFORGE-1.21.1.jar'
+name = "wd's Tooltips Library"
+side = "both"
+x-prismlauncher-dependencies = []
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '4.0-NEOFORGE-1.21.1'
+
+[download]
+hash = 'efb55fabc2a0a8ecaa3600e1b8057c555b0a0baa2f2e3e2835672ec815cb10f8ce7a50d6be76c5a4b22b35765af03aad98704eaa4e0cbd035c1e68a021b01c5a'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/L95W3cqk/versions/I0DS6GN6/libtooltips-4.0-NEOFORGE-1.21.1.jar'
+
+[update.modrinth]
+mod-id = 'L95W3cqk'
+version = 'I0DS6GN6'

@@ -1,0 +1,30 @@
+filename = 'lambdynamiclights-4.8.12+1.21.1.jar'
+name = 'LambDynamicLights - Dynamic Lights'
+side = 'client'
+x-prismlauncher-loaders = [ 'neoforge', 'quilt', 'fabric' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21', '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '4.8.12+1.21.1'
+
+[download]
+hash = '53015918a84822896fb86bcd43e0d15c4e8550c157299463f2069b031a04ae41412028f5b57ec42814fd18c694a1735fc1f6ccc9647a00fdcb15033f9e7a0948'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/yBW8D80W/versions/bOIG2u1l/lambdynamiclights-4.8.12%2B1.21.1.jar'
+
+[update.modrinth]
+mod-id = 'yBW8D80W'
+version = 'bOIG2u1l'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'reCfnRvJ'
+type = 'INCOMPATIBLE'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'P7dR8mSH'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'PxQSWIcD'
+type = 'INCOMPATIBLE'

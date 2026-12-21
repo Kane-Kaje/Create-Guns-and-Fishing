@@ -1,0 +1,64 @@
+{
+  "uiOffsets": {
+    "ToolboxScreen": [
+      [
+        0,
+        0
+      ],
+      [
+        100,
+        0
+      ]
+    ],
+    "SchematicannonScreen": [
+      [
+        0,
+        0
+      ],
+      [
+        100,
+        0
+      ]
+    ],
+    "StockKeeperCategoryScreen": [
+      [
+        0,
+        0
+      ],
+      [
+        100,
+        0
+      ]
+    ],
+    "RedstoneRequesterScreen": [
+      [
+        -2,
+        0
+      ],
+      [
+        100,
+        0
+      ]
+    ],
+    "SchematicTableScreen": [
+      [
+        0,
+        0
+      ],
+      [
+        100,
+        0
+      ]
+    ],
+    "PackagePortScreen": [
+      [
+        0,
+        0
+      ],
+      [
+        100,
+        0
+      ]
+    ]
+  }
+}

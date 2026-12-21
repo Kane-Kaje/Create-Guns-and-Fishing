@@ -1,0 +1,19 @@
+filename = 'ocean_lily_pad_village-1.0.1-neoforge-1.21.1.jar'
+name = 'Ocean Lily Pad Village'
+side = 'both'
+x-prismlauncher-dependencies = []
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '1.0.1'
+
+[download]
+hash = 'f82187e69cee65b2109722908869c124eaaaa085c214fe62f6bc6796300de085009d57b06d4876373d834d20a95b4f7e0f023d4d85f791eb46a85f2a6914ac77'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/rf0JE0fv/versions/LeimYgNR/ocean_lily_pad_village-1.0.1-neoforge-1.21.1.jar'
+
+[update.modrinth]
+mod-id = 'rf0JE0fv'
+version = 'LeimYgNR'

@@ -1,0 +1,70 @@
+filename = 'atg-2.0.3+1.21.3.jar'
+name = 'Attack Through Grass'
+side = 'client'
+x-prismlauncher-dependencies = []
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [
+    '1.20.5',
+    '1.20.6 rc1',
+    '1.20.6-rc1',
+    '1.20.6',
+    '1.21 Pre-Release 1',
+    '1.21 Pre-Release 2',
+    '1.21 Pre-Release 3',
+    '1.21 Pre-Release 4',
+    '1.21 rc1',
+    '1.21-pre1',
+    '1.21-pre2',
+    '1.21-pre3',
+    '1.21-pre4',
+    '1.21-rc1',
+    '1.21',
+    '1.21.1 rc1',
+    '1.21.1-rc1',
+    '1.21.1',
+    '1.21.2 Pre-Release 1',
+    '1.21.2 Pre-Release 2',
+    '1.21.2 Pre-Release 3',
+    '1.21.2 Pre-Release 4',
+    '1.21.2 Pre-Release 5',
+    '1.21.2 rc1',
+    '1.21.2 rc2',
+    '1.21.2-pre1',
+    '1.21.2-pre2',
+    '1.21.2-pre3',
+    '1.21.2-pre4',
+    '1.21.2-pre5',
+    '1.21.2-rc1',
+    '1.21.2-rc2',
+    '1.21.2',
+    '1.21.3',
+    '1.21.4',
+    '1.21.5',
+    '24w18a',
+    '24w19a',
+    '24w19b',
+    '24w20a',
+    '24w21a',
+    '24w21b',
+    '24w33a',
+    '24w34a',
+    '24w35a',
+    '24w36a',
+    '24w37a',
+    '24w38a',
+    '24w39a',
+    '24w40a'
+]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '2.0.3+1.21.3'
+
+[download]
+hash = '690a761fe2f2239823cda65ffd9ea814cf00c6e6f8f18d0495e083cdc9c4380945c92de3e82d1cdebd2e22e0f235a8430993d682f247cd5012e33233d2854a3a'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/OKM2WWl3/versions/4I1fYbSs/atg-2.0.3%2B1.21.3.jar'
+
+[update.modrinth]
+mod-id = 'OKM2WWl3'
+version = '4I1fYbSs'

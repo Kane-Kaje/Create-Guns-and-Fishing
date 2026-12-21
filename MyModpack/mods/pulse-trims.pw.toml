@@ -1,0 +1,19 @@
+filename = 'pulse_trims-2.0.0-neoforge-1.21.1.jar'
+name = 'Pulse Trims'
+side = "both"
+x-prismlauncher-dependencies = []
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '2.0.0'
+
+[download]
+hash = '5cc7122a69e2f99070acb4c6f7cd93f4d9d89ecc5b1ba9ea11465714f6bf9196263076a9550ee75366b4f3257f6a42b4dec4e138d4c92d55c1e4577f6840cb2d'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/5YOjKSuq/versions/sDkDDC7L/pulse_trims-2.0.0-neoforge-1.21.1.jar'
+
+[update.modrinth]
+mod-id = '5YOjKSuq'
+version = 'sDkDDC7L'

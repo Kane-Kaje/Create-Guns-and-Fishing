@@ -1,0 +1,1 @@
+module;id=xaerominimap:minimap;x=-6;y=12;centered=false;fromRight=false;fromBottom=false;flippedVer=false;flippedHor=false;

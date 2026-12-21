@@ -1,0 +1,106 @@
+{
+  "config_version": "2.0.43",
+  "config_datetime": "2026-12-21_13-29-48",
+  "general": {
+    "prevent_structure_overlap": true,
+    "overlap_padding": 1,
+    "enable_global_spacing_and_separation_modifier": true,
+    "global_spacing_and_separation_modifier": 1.6
+  },
+  "structure_namespaces": [],
+  "structures": [
+    {
+      "name": "minecraft:village_desert",
+      "enable_flatness_check": true
+    },
+    {
+      "name": "minecraft:village_plains",
+      "enable_flatness_check": true
+    },
+    {
+      "name": "minecraft:village_savanna",
+      "enable_flatness_check": true
+    },
+    {
+      "name": "minecraft:village_snowy",
+      "enable_flatness_check": true
+    },
+    {
+      "name": "minecraft:village_taiga",
+      "enable_flatness_check": true
+    }
+  ],
+  "structure_sets": [
+    {
+      "name": "minecraft:end_city",
+      "spacing": 1025,
+      "separation": 1024,
+      "override_global_spacing_and_separation_modifier": true
+    },
+    {
+      "name": "ocean_lily_pad_village:butcherhouse",
+      "override_global_spacing_and_separation_modifier": true
+    },
+    {
+      "name": "ocean_lily_pad_village:farm",
+      "override_global_spacing_and_separation_modifier": true
+    },
+    {
+      "name": "ocean_lily_pad_village:farmerhouse",
+      "override_global_spacing_and_separation_modifier": true
+    },
+    {
+      "name": "ocean_lily_pad_village:fishermanhouse",
+      "override_global_spacing_and_separation_modifier": true
+    },
+    {
+      "name": "ocean_lily_pad_village:fletcherhouse",
+      "override_global_spacing_and_separation_modifier": true
+    },
+    {
+      "name": "ocean_lily_pad_village:forge",
+      "override_global_spacing_and_separation_modifier": true
+    },
+    {
+      "name": "ocean_lily_pad_village:hay",
+      "override_global_spacing_and_separation_modifier": true
+    },
+    {
+      "name": "ocean_lily_pad_village:house_1",
+      "override_global_spacing_and_separation_modifier": true
+    },
+    {
+      "name": "ocean_lily_pad_village:library",
+      "override_global_spacing_and_separation_modifier": true
+    },
+    {
+      "name": "ocean_lily_pad_village:market",
+      "override_global_spacing_and_separation_modifier": true
+    },
+    {
+      "name": "ocean_lily_pad_village:mason",
+      "override_global_spacing_and_separation_modifier": true
+    },
+    {
+      "name": "ocean_lily_pad_village:shepherd",
+      "override_global_spacing_and_separation_modifier": true
+    },
+    {
+      "name": "ocean_lily_pad_village:stable",
+      "override_global_spacing_and_separation_modifier": true
+    },
+    {
+      "name": "ocean_lily_pad_village:temple",
+      "override_global_spacing_and_separation_modifier": true
+    },
+    {
+      "name": "ocean_lily_pad_village:toolsmith",
+      "override_global_spacing_and_separation_modifier": true
+    },
+    {
+      "name": "ocean_lily_pad_village:watchtower",
+      "override_global_spacing_and_separation_modifier": true
+    }
+  ],
+  "structure_template_pools": []
+}

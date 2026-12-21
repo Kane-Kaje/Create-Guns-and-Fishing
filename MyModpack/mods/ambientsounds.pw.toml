@@ -1,0 +1,22 @@
+filename = 'AmbientSounds_NEOFORGE_v6.4.1_mc1.21.1.jar'
+name = 'AmbientSounds'
+side = 'client'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '6.4.1'
+
+[download]
+hash = 'f423d37e95c82f29c24c1c6983304989f49ed74566aa134f64841062b5621aa0e59bcf40891785d390768f16adc0cf360192eb8d3b1399441b0bafd288525706'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/fM515JnW/versions/T5hbW7m4/AmbientSounds_NEOFORGE_v6.4.1_mc1.21.1.jar'
+
+[update.modrinth]
+mod-id = 'fM515JnW'
+version = 'T5hbW7m4'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'OsZiaDHq'
+type = 'REQUIRED'

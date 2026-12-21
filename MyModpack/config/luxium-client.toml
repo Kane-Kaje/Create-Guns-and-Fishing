@@ -1,0 +1,1060 @@
+luxiumEnabled = true
+
+#NeoFlood RTX Settings
+[rtx]
+	#Whether NeoFlood RTX block lighting is enabled by default.
+	enabled = false
+	#Enable NeoFlood tracing for lava outside the Nether. Disabled uses an isolated vanilla BlockLightEngine with budgeted lava-only propagation. Lava RTX tracing is always disabled in the Nether.
+	lavaTracingEnabled = false
+	#Enable entity and block-entity shadows. Direct GPU local shadows render them into point-light cubemaps and shade their surfaces; NeoCPU/legacy modes use their own dynamic paths; plain NeoFlood lighting uses lightweight entity occlusion.
+	entityShadowsEnabled = true
+	#Exact number of background NeoFlood solver threads. A value of 1 runs exactly one background source solve at a time; it is not a CPU multiplier. Maximum matches logical CPU count, capped at 24.
+	# Default: 1
+	# Range: 1 ~ 12
+	worldTracingWorkers = 1
+	#Maximum light propagation radius in blocks. The effective radius is the smallest of this value and the light-level falloff reach; the packed source volume has a fixed maximum radius of 36 blocks. lowering it is the most direct performance lever because solver cost scales with the cube of the radius.
+	# Default: 36
+	# Range: 16 ~ 36
+	floodRadiusCap = 36
+	#Blends between the nearest straight-line back-projection sample and exact bilinear sampling on the previous shell. 0 gives crisp block-resolution shadows; 1 gives a smooth sub-voxel penumbra. Both remain aligned to the real source angle.
+	# Default: 0.59
+	# Range: 0.0 ~ 1.0
+	floodPenumbraSoftness = 0.59
+	#Edge seal for mixed lit/dark back-projection footprints. 0 keeps full bilinear blending; 4 selects the nearest projected sample at an occluder boundary. Unlike the legacy implementation, this never multiplies visibility and cannot accumulate into black axis-aligned wedges.
+	# Default: 1.35
+	# Range: 0.0 ~ 4.0
+	floodCornerSeal = 1.35
+	#Symmetric sharpness of the sub-voxel back-projection fractions. 1.0 is exact geometric interpolation. Above 1.0 sharpens transitions; below 1.0 broadens them. The curve is axis-neutral and never prefers X, Y or Z.
+	# Default: 0.25
+	# Range: 0.25 ~ 4.0
+	floodDirectionalBias = 0.25
+	#Upper bound on source solves granted to one background batch. A batch starts at most once every 50 ms and is additionally capped by World Trace Workers. Manual player source changes use one dedicated high-priority worker.
+	# Default: 8
+	# Range: 1 ~ 64
+	floodUpdateBudget = 8
+
+#Independent block light experiment
+[blockLightTest]
+	#Use vanilla light propagation with a separate lightweight colored block-light renderer. Does not use NeoFlood, NeoGpuVanilla or GPU shadow volumes.
+	enabled = false
+
+#Vanilla GPU
+[vanillaGpu]
+	#Enable NeoGpuVanilla. Vanilla remains the only block-light propagation engine; one-time point-light depth captures bake a camera-centred RGBA8 receiver volume. Enabling this runtime-disables NeoFlood, NeoCPU local shadows, and legacy GPU local lighting without deleting their code or config values.
+	enabled = false
+	#NeoGpuVanilla shadow quality expressed as pixels per block. The config screen snaps to 1, 2, 4, 8, 16, 32, 64, 128, 256, or 512 px/block. Higher steps increase the one-shot fine receiver bake quality; normal world rendering still performs one R8 lookup per pixel and never loops over lights. Values above 256 px/block use substantially more VRAM for the baked receiver textures.
+	# Default: 32
+	# Range: 1 ~ 512
+	pixelsPerBlock = 32
+	#Maximum camera distance for sources included in the baked vanilla clipping volume. Higher values capture more village lights but require more source cubemaps when entering a new area.
+	# Default: 41
+	# Range: 16 ~ 64
+	sourceDistance = 41
+	#Maximum NeoGpuVanilla cubemap faces captured per rendered frame while the cache is dirty. Higher values make new shadows appear faster but can cause a larger short GPU spike while capturing.
+	# Default: 300
+	# Range: 1 ~ 300
+	captureBudget = 300
+	#Maximum nearest non-lava sources baked into the current volume. NeoGpuVanilla automatically adapts cubemap capture tile resolution so every value on this slider (up to 40) fits the shared 4096x4096 depth atlas; fine receiver pixels-per-block quality is unchanged.
+	# Default: 25
+	# Range: 4 ~ 40
+	maxSources = 25
+	#Allow CUTOUT terrain (leaves, grass and other alpha-tested block geometry) to participate in NeoGpuVanilla. Disabled by default for a strict performance mode: CUTOUT uses the normal Sodium terrain shader, receives no NeoGpuVanilla receiver lookup, runs no NeoGpuVanilla CUTOUT prepass, and is omitted from NeoGpuVanilla point-light cubemap captures.
+	cutout = false
+	#Bake the visual style of legacy Fast GPU Shadows directly into NeoGpuVanilla. Source color, exponential attenuation, wrapped diffuse response and source-local cubemap visibility are accumulated during bake into a tiny directional 3D field. Normal rendering performs a fixed six cached 3D lookups regardless of whether 4 or 40 sources are active.
+	fastGpuShadows = false
+	#Strength multiplier for baked Fast GPU Shadows direct colored light. 1.0 matches the legacy Fast GPU Shadows visual intensity.
+	# Default: 0.97
+	# Range: 0.0 ~ 2.0
+	fastGpuShadowsStrength = 0.97
+	#Wrapped diffuse floor used by baked Fast GPU Shadows. 0.16 matches the legacy Fast GPU Shadows shader; higher values make local light wrap farther around surfaces.
+	# Default: 0.14
+	# Range: 0.0 ~ 0.5
+	fastGpuShadowsDiffuseWrap = 0.14
+	#Refresh affected source cubemaps and the baked volume when nearby block geometry changes. Disable only for debugging static scenes.
+	geometryUpdates = false
+	#Enable NeoGpuVanilla GPU diagnostics. Uses asynchronous OpenGL timer queries and writes one summary per second to latest.log: capture GPU ms, fine-bake GPU ms, dirty/captured faces, source count, bake count, and pixels-per-block.
+	debug = false
+
+#Realistic Shadows
+[realisticShadows]
+	#Enable occlusive face shadows that cut RTX block light by projecting solid occluders onto visible receiver faces.
+	enabled = false
+	#Enable the new source-local NeoCPUUUShadows engine. This bypasses legacy NeoShadows/GpuNeoShadows, keeps Torch light-source scanning active for NeoCPU, and routes entity shadows to NeoCPU when entityShadowsEnabled is also on.
+	neoCpuShadowsEnabled = false
+	#Enable GPU local point lighting and shadowed cubemap visibility directly inside normal terrain and entity shaders. The system can work alone, as an RTX near-field LOD, or be bypassed in RTX-only mode.
+	gpuShadowsEnabled = false
+	#GPU_ONLY renders nearby emissive blocks with GPU direct lighting and does not start NeoFlood. HYBRID hands the near field to GPU lighting while NeoFlood remains available for the transition and outer field. NEOFLOOD_ONLY bypasses GPU local lighting and uses the clean NeoFlood block-lighting pipeline.
+	#Allowed Values: GPU_ONLY, HYBRID, NEOFLOOD_ONLY
+	gpuLocalLightingMode = "GPU_ONLY"
+	#Maximum camera distance in blocks for GPU local lights. The outer 20 percent is a smooth GPU/RTX transition band. Cubemap modes become expensive at high distances; Fast Spread is designed for low-end GPUs.
+	# Default: 42
+	# Range: 4 ~ 64
+	gpuLocalLightDistance = 42
+	#Legacy GPU local shadow renderer. CUBEMAP_HARD keeps precise block/entity caster shadows with a comparison filter. CUBEMAP_SOFT keeps the expensive PCSS path. The old FAST_SPREAD enum value remains readable only for config-file compatibility and is treated as CUBEMAP_HARD; its visual path now lives under Vanilla GPU -> Fast GPU Shadows.
+	#Allowed Values: FAST_SPREAD, CUBEMAP_HARD, CUBEMAP_SOFT
+	gpuLocalShadowMode = "CUBEMAP_SOFT"
+	#Bake Cubemap Hard local lighting into a camera-centred six-direction RGB receiver volume. Runtime terrain/entity lighting then uses a fixed 1-3 texture lookups instead of looping over every source. While enabled, PCSS and dynamic entity shadow casters are disabled.
+	gpuHardShadowBakeEnabled = false
+	#Maximum Cubemap Hard faces captured per frame while baked hard shadows are enabled. The same budget also scales directional receiver bake progress. Higher values finish sooner but can cause a larger one-time GPU spike.
+	# Default: 1
+	# Range: 1 ~ 300
+	gpuHardShadowCaptureBudget = 1
+	#Legacy compatibility key from the removed Fast Spread renderer. It is no longer used; Fast GPU Shadows now live under Vanilla GPU and are baked instead of using NeoFlood spread visibility.
+	# Default: 1.0
+	# Range: 0.0 ~ 1.0
+	gpuSpreadOcclusionStrength = 1.0
+	#Maximum number of closest lights used by Cubemap Hard, baked Cubemap Hard, and PCSS local-shadow rendering. The historical key name is retained for config-file compatibility.
+	# Default: 32
+	# Range: 4 ~ 32
+	gpuFastSpreadMaxLights = 32
+	#Legacy compatibility key. New versions use gpuLocalShadowMode instead.
+	gpuShadowsBlurEnabled = false
+	#Maximum FPS for scanning and rebuilding dynamic entity and block-entity casters in GPU Local Shadows, NeoShadowsEngine, and NeoCPU shadows.
+	# Default: 63
+	# Range: 10 ~ 120
+	entityUpdateFps = 63
+	#Scale of the shadowless scene capture used only by legacy/NeoCPU realistic shadows. It does not affect direct GPU Local Shadows.
+	# Default: 1.0
+	# Range: 0.01 ~ 1.0
+	renderScale = 1.0
+
+#Sky Shadows
+[skyShadows]
+	#Enable directional Sun/Moon lighting on blocks and entities through NeoSkyCelestia.
+	skyLightEnabled = true
+	#Tint celestial lighting with dynamic Sun, sunset, Moon, sky, and ground colors.
+	skyLightColorsEnabled = true
+	#Minimum caster reach in blocks. Also controls entity-shadow depth; terrain and clouds expand automatically.
+	# Default: 248
+	# Range: 32 ~ 512
+	rayLength = 248
+	#Resolution of the near directional depth map.
+	# Default: 2304
+	# Range: 256 ~ 4096
+	nearResolution = 2304
+	#Resolution of the far directional depth map.
+	# Default: 1536
+	# Range: 256 ~ 4096
+	farResolution = 1536
+	#Near cascade radius in blocks.
+	# Default: 31
+	# Range: 16 ~ 128
+	nearRadius = 31
+	#How often the near GPU shadow cascade is refreshed in seconds. Lower values make nearby shadows appear and react faster, but rebuild the near shadow map more often.
+	# Default: 1.2
+	# Range: 0.01 ~ 5.0
+	nearUpdateIntervalSeconds = 1.2
+	#Far cascade radius in blocks.
+	# Default: 248
+	# Range: 64 ~ 384
+	farRadius = 248
+	#Minimum interval between far cascade updates.
+	# Default: 1050
+	# Range: 50 ~ 3000
+	farUpdateMs = 1050
+	#Directional shadow filter samples. Supported values are 1 and 4.
+	# Default: 1
+	# Range: 1 ~ 4
+	filterSamples = 1
+	#Use hardware linear PCF filtering for near and far celestial shadow maps.
+	softShadowsEnabled = true
+	#Render vanilla clouds into directional sky-shadow depth maps.
+	cloudShadowsEnabled = false
+	#Apply celestial lighting and receive celestial shadows on entity and player surfaces. Independent of entities casting shadows.
+	entityReceiverShadowsEnabled = false
+	#Render entities into the dynamic celestial shadow map.
+	entityShadowsEnabled = false
+	#Render Create Aeronautics structures into the shared dynamic celestial shadow map.
+	aeronauticsShadowsEnabled = false
+	#Apply NeoSkyCelestia lighting and shadows to assembled Create Aeronautics blocks.
+	aeronauticsLightingEnabled = true
+	#Receive existing celestial shadows on first-person hands and held items.
+	playerHandShadowsEnabled = false
+	#Resolution of the shared dynamic celestial shadow map.
+	# Default: 1536
+	# Range: 512 ~ 2048
+	entityShadowResolution = 1536
+	#Half-width of the shared dynamic shadow area around the camera in blocks.
+	# Default: 16
+	# Range: 16 ~ 128
+	entityShadowRadius = 16
+	#Maximum update rate of the shared dynamic celestial shadow map. 61 updates every rendered frame.
+	# Default: 61
+	# Range: 10 ~ 61
+	entityShadowUpdateFps = 61
+	#Sun direct-light strength in percent.
+	# Default: 200.0
+	# Range: 0.0 ~ 200.0
+	sunLightStrengthPercent = 200.0
+	#Moon direct-light strength in percent.
+	# Default: 200.0
+	# Range: 0.0 ~ 200.0
+	moonLightStrengthPercent = 200.0
+	# Default: 16766136
+	# Range: 0 ~ 16777215
+	sunZenithColor = 16766136
+	# Default: 59.5
+	# Range: 0.0 ~ 200.0
+	sunZenithStrengthPercent = 59.5
+	# Default: 16742963
+	# Range: 0 ~ 16777215
+	sunsetColor = 16742963
+	# Default: 92.0
+	# Range: 0.0 ~ 200.0
+	sunsetStrengthPercent = 92.0
+	# Default: 6717613
+	# Range: 0 ~ 16777215
+	moonColor = 6717613
+	# Default: 24.0
+	# Range: 0.0 ~ 200.0
+	moonStrengthPercent = 24.0
+	#Hemispheric sky ambient-light strength in percent.
+	# Default: 30.0
+	# Range: 0.0 ~ 200.0
+	ambientStrengthPercent = 30.0
+	realisticShadowTemperature = true
+	# Default: 1.0
+	# Range: 0.0 ~ 1.0
+	shadowTemperatureStrength = 1.0
+	# Default: 0
+	# Range: -100 ~ 100
+	shadowTemperatureBias = 0
+	#How much vanilla torch/lamp block light remains visible inside GPU-cast Sun shadows in percent. 0 hides the extra block-light contribution in bright Sun shadows, 100 keeps the full vanilla contribution there. Direct sunlight remains daylight-adapted. Does not affect GPU local lighting.
+	# Default: 10.0
+	# Range: 0.0 ~ 100.0
+	vanillaBlockLightInSunShadowsPercent = 10.0
+	#Enable NeoSkyCelestia normal mapping from LabPBR _n textures. No POM or specular mapping.
+	pbrEnabled = false
+	#Direct normal-map strength multiplier for LabPBR _n textures. 0 disables the normal-map effect, 1 preserves authored strength, 2 doubles it. No POM or specular mapping.
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	pbrNormalStrength = 1.0
+
+#Sky
+[sky]
+	#Enable cinematic physical sky rendering.
+	enabled = false
+	#Minimum pause after a completed physical sky cubemap bake before the next bake can start.
+	# Default: 0.8
+	# Range: 0.1 ~ 2.0
+	bakeUpdateIntervalSeconds = 0.8
+	#Split sky cubemap baking into smaller tiles and spread the work across frames to reduce visible stalls.
+	smoothBake = true
+	#Bake work units per frame. With smooth baking enabled this is tiles per frame; otherwise it is whole cubemap faces per frame.
+	# Default: 1
+	# Range: 1 ~ 6
+	workPerFrame = 1
+	#Tile size used by smooth sky baking. Smaller tiles reduce per-frame stalls but take more frames to finish a full cubemap.
+	#Allowed Values: SIZE_512, SIZE_256, SIZE_128
+	tileSize = "SIZE_256"
+	#Size multiplier for the vanilla rendered sun disc.
+	# Default: 0.47
+	# Range: 0.1 ~ 3.0
+	sunSize = 0.47
+	#Size multiplier for the vanilla rendered moon disc.
+	# Default: 0.54
+	# Range: 0.1 ~ 3.0
+	moonSize = 0.54
+
+#Three Layer Vanilla Clouds
+[clouds]
+	#Replace the normal vanilla/Sodium cloud draw with Luxium's three independently configurable vanilla-style cloud layers. Minecraft's own Clouds option must still be Fast or Fancy. Disabled by default.
+	enabled = false
+
+	#Low cloud layer
+	[clouds.layer1]
+		#Render the low cloud layer.
+		enabled = true
+		#Absolute Y height in blocks.
+		# Default: 150.0
+		# Range: 64.0 ~ 384.0
+		height = 150.0
+		#Wind speed multiplier relative to vanilla clouds.
+		# Default: 1.25
+		# Range: 0.0 ~ 3.0
+		speed = 1.25
+		#Wind direction in degrees. 0 = +X, 90 = +Z.
+		# Default: 0.0
+		# Range: 0.0 ~ 360.0
+		direction = 0.0
+		#Horizontal vanilla cloud pattern scale.
+		# Default: 0.8
+		# Range: 0.25 ~ 4.0
+		scale = 0.8
+		#Layer opacity in percent.
+		# Default: 65.0
+		# Range: 0.0 ~ 100.0
+		opacity = 65.0
+		#Fancy-cloud vertical thickness in blocks. Fast clouds remain flat.
+		# Default: 4.0
+		# Range: 0.5 ~ 16.0
+		thickness = 4.0
+		#Brightness multiplier applied after Minecraft's time/weather cloud color.
+		# Default: 0.95
+		# Range: 0.25 ~ 1.5
+		brightness = 0.95
+		#Cloud amount/fullness. 50 preserves approximately the vanilla mask, lower values erode it and higher values expand it toward overcast.
+		# Default: 42.0
+		# Range: 0.0 ~ 100.0
+		coverage = 42.0
+		#Soft alpha feather around the pixel cloud mask, measured in source texture pixels.
+		# Default: 0.0
+		# Range: 0.0 ~ 4.0
+		edgeSoftness = 0.0
+		#Periodic shape perturbation that breaks up uniformly expanded cloud masses while keeping the texture perfectly tileable.
+		# Default: 10.0
+		# Range: 0.0 ~ 100.0
+		variation = 10.0
+		#How strongly rain/thunder pushes this layer toward full overcast coverage.
+		# Default: 40.0
+		# Range: 0.0 ~ 100.0
+		weatherInfluence = 40.0
+		#Additional brightness reduction during heavy rain/thunder.
+		# Default: 25.0
+		# Range: 0.0 ~ 100.0
+		stormDarkening = 25.0
+		#Approximate horizontal cloud radius in blocks.
+		# Default: 384
+		# Range: 128 ~ 1024
+		renderDistance = 384
+
+	#Main cloud layer
+	[clouds.layer2]
+		#Render the main cloud layer.
+		enabled = true
+		#Absolute Y height in blocks.
+		# Default: 200.0
+		# Range: 64.0 ~ 384.0
+		height = 200.0
+		#Wind speed multiplier relative to vanilla clouds.
+		# Default: 1.0
+		# Range: 0.0 ~ 3.0
+		speed = 1.0
+		#Wind direction in degrees. 0 = +X, 90 = +Z.
+		# Default: 10.0
+		# Range: 0.0 ~ 360.0
+		direction = 10.0
+		#Horizontal vanilla cloud pattern scale.
+		# Default: 1.0
+		# Range: 0.25 ~ 4.0
+		scale = 1.0
+		#Layer opacity in percent.
+		# Default: 80.0
+		# Range: 0.0 ~ 100.0
+		opacity = 80.0
+		#Fancy-cloud vertical thickness in blocks. Fast clouds remain flat.
+		# Default: 4.0
+		# Range: 0.5 ~ 16.0
+		thickness = 4.0
+		#Brightness multiplier applied after Minecraft's time/weather cloud color.
+		# Default: 1.0
+		# Range: 0.25 ~ 1.5
+		brightness = 1.0
+		#Cloud amount/fullness. 50 preserves approximately the vanilla mask, lower values erode it and higher values expand it toward overcast.
+		# Default: 50.0
+		# Range: 0.0 ~ 100.0
+		coverage = 50.0
+		#Soft alpha feather around the pixel cloud mask, measured in source texture pixels.
+		# Default: 0.0
+		# Range: 0.0 ~ 4.0
+		edgeSoftness = 0.0
+		#Periodic shape perturbation that breaks up uniformly expanded cloud masses while keeping the texture perfectly tileable.
+		# Default: 8.0
+		# Range: 0.0 ~ 100.0
+		variation = 8.0
+		#How strongly rain/thunder pushes this layer toward full overcast coverage.
+		# Default: 70.0
+		# Range: 0.0 ~ 100.0
+		weatherInfluence = 70.0
+		#Additional brightness reduction during heavy rain/thunder.
+		# Default: 35.0
+		# Range: 0.0 ~ 100.0
+		stormDarkening = 35.0
+		#Approximate horizontal cloud radius in blocks.
+		# Default: 448
+		# Range: 128 ~ 1024
+		renderDistance = 448
+
+	#High cloud layer
+	[clouds.layer3]
+		#Render the high cloud layer.
+		enabled = true
+		#Absolute Y height in blocks.
+		# Default: 270.0
+		# Range: 64.0 ~ 384.0
+		height = 270.0
+		#Wind speed multiplier relative to vanilla clouds.
+		# Default: 0.55
+		# Range: 0.0 ~ 3.0
+		speed = 0.55
+		#Wind direction in degrees. 0 = +X, 90 = +Z.
+		# Default: 350.0
+		# Range: 0.0 ~ 360.0
+		direction = 350.0
+		#Horizontal vanilla cloud pattern scale.
+		# Default: 1.7
+		# Range: 0.25 ~ 4.0
+		scale = 1.7
+		#Layer opacity in percent.
+		# Default: 50.0
+		# Range: 0.0 ~ 100.0
+		opacity = 50.0
+		#Fancy-cloud vertical thickness in blocks. Fast clouds remain flat.
+		# Default: 3.0
+		# Range: 0.5 ~ 16.0
+		thickness = 3.0
+		#Brightness multiplier applied after Minecraft's time/weather cloud color.
+		# Default: 0.95
+		# Range: 0.25 ~ 1.5
+		brightness = 0.95
+		#Cloud amount/fullness. 50 preserves approximately the vanilla mask, lower values erode it and higher values expand it toward overcast.
+		# Default: 38.0
+		# Range: 0.0 ~ 100.0
+		coverage = 38.0
+		#Soft alpha feather around the pixel cloud mask, measured in source texture pixels.
+		# Default: 0.0
+		# Range: 0.0 ~ 4.0
+		edgeSoftness = 0.0
+		#Periodic shape perturbation that breaks up uniformly expanded cloud masses while keeping the texture perfectly tileable.
+		# Default: 15.0
+		# Range: 0.0 ~ 100.0
+		variation = 15.0
+		#How strongly rain/thunder pushes this layer toward full overcast coverage.
+		# Default: 100.0
+		# Range: 0.0 ~ 100.0
+		weatherInfluence = 100.0
+		#Additional brightness reduction during heavy rain/thunder.
+		# Default: 45.0
+		# Range: 0.0 ~ 100.0
+		stormDarkening = 45.0
+		#Approximate horizontal cloud radius in blocks.
+		# Default: 512
+		# Range: 128 ~ 1024
+		renderDistance = 512
+
+#Planar Reflections
+[reflections]
+	#Whether planar reflections are enabled.
+	enabled = false
+	#Enable bilinear filtering for planar reflection textures. Disabling it preserves sharp pixels.
+	bilinearFiltering = true
+	#Resolution scale for both exact and feed planar reflection render targets.
+	# Default: 0.78
+	# Range: 0.1 ~ 1.0
+	renderScale = 0.78
+	#Player-centered reflection render radius in blocks. Reflections smoothly fade to transparent near the boundary.
+	# Default: 24
+	# Range: 5 ~ 200
+	distance = 24
+	#Reflection scan update interval in milliseconds.
+	# Default: 800
+	# Range: 5 ~ 5000
+	scanIntervalMs = 800
+
+#PostEffects Quality
+[postEffects]
+	#Shared render scale for fog, Sky God Rays, Sky Volumetric God Rays, lens flare and bloom composition. Bloom source quality has its own scale. Tonemap always renders at full resolution.
+	# Default: 0.44
+	# Range: 0.1 ~ 1.0
+	renderScale = 0.44
+
+#Block-light-only Dual Kawase bloom
+[kawaseBloom]
+	#Enable isolated bloom for blocks whose current state emits vanilla block light.
+	enabled = false
+	#Independent source mask and blur pyramid resolution. Lower values reduce GPU cost but can miss tiny sources and broaden the glow. Composition uses the shared post-effects scale.
+	# Default: 0.65
+	# Range: 0.25 ~ 1.0
+	sourceScale = 0.65
+	#Final additive bloom intensity.
+	# Default: 1.84
+	# Range: 0.0 ~ 3.0
+	intensity = 1.84
+	#Dual Kawase sample offset per pyramid pass.
+	# Default: 2.45
+	# Range: 0.5 ~ 4.0
+	radius = 2.45
+	#Number of downsample levels. More levels spread bloom farther and cost more passes.
+	# Default: 5
+	# Range: 2 ~ 7
+	levels = 5
+	#Minimum normalized block emission included in the source mask.
+	# Default: 0.0
+	# Range: 0.0 ~ 1.0
+	sourceThreshold = 0.0
+	#Camera-centred source registry volume radius in blocks.
+	# Default: 20
+	# Range: 8 ~ 32
+	sourceDistance = 20
+	#Reject blurred samples hidden behind nearer scene geometry.
+	depthOcclusion = false
+	#Depth edge tolerance in view-space blocks.
+	# Default: 0.35
+	# Range: 0.01 ~ 2.0
+	depthTolerance = 0.35
+
+#Sky God Rays
+[skyGodRays]
+	#Whether Screen-Space Sky God Rays (Sun/Moon rays) are enabled.
+	skyGodRaysEnabled = true
+	#Size multiplier for sun disc and halo response in Sky God Rays.
+	# Default: 0.94
+	# Range: 0.5 ~ 2.0
+	sunSize = 0.94
+	#Size multiplier for moon disc and halo response in Sky God Rays.
+	# Default: 0.65
+	# Range: 0.5 ~ 2.0
+	moonSize = 0.65
+	#Enable the small additive cinematic Sun/Moon disc highlight used by Sky God Rays.
+	celestialDiscEnabled = true
+	#Enable the separate cinematic Sun/Moon halo used by Sky God Rays.
+	haloEnabled = true
+	#Visual preset for the Sky God Rays sliders.
+	#Allowed Values: DEFAULT, CINEMATIC, CUSTOM
+	visualPreset = "CUSTOM"
+	#Overall intensity multiplier for Sky God Rays shafts.
+	# Default: 1.63
+	# Range: 0.0 ~ 2.5
+	rayIntensity = 1.63
+	#Overall intensity multiplier for the separate Sun/Moon halo.
+	# Default: 1.63
+	# Range: 0.0 ~ 2.5
+	haloIntensity = 1.63
+	#Overall intensity multiplier for the small Sun/Moon disc highlight.
+	# Default: 0.97
+	# Range: 0.0 ~ 2.0
+	discIntensity = 0.97
+	#Size multiplier for the separate Sun/Moon halo.
+	# Default: 1.25
+	# Range: 0.5 ~ 2.5
+	haloSize = 1.25
+	#Size multiplier for the small Sun/Moon disc highlight.
+	# Default: 1.18
+	# Range: 0.5 ~ 1.8
+	discSize = 1.18
+	#Sun color used when the sun is high in the sky, stored as 0xRRGGBB.
+	# Default: 16772295
+	# Range: 0 ~ 16777215
+	sunDayColor = 16772295
+	#Sun color used near sunrise and sunset, stored as 0xRRGGBB.
+	# Default: 16747584
+	# Range: 0 ~ 16777215
+	sunsetColor = 16747584
+	#Base moon color, stored as 0xRRGGBB.
+	# Default: 12108497
+	# Range: 0 ~ 16777215
+	moonBaseColor = 12108497
+	#Moon halo color, stored as 0xRRGGBB.
+	# Default: 10400736
+	# Range: 0 ~ 16777215
+	moonHaloColor = 10400736
+	#How strongly rain, thunder and haze affect Sky God Rays.
+	# Default: 1.19
+	# Range: 0.0 ~ 2.0
+	weatherInfluence = 1.19
+	#How much the effect is suppressed in the center so the vanilla Sun/Moon texture stays readable.
+	# Default: 1.5
+	# Range: 0.0 ~ 2.0
+	centerSuppression = 1.5
+
+#Volumetric Rays
+[volumetricRays]
+	#Enable world-space Sun/Moon volumetric shafts raymarched through the existing GPU sky-shadow cascades.
+	skyVolumetricGodRaysEnabled = true
+	#Overall brightness multiplier for Sky Volumetric God Rays.
+	# Default: 0.97
+	# Range: 0.0 ~ 3.0
+	intensity = 0.97
+	#Atmospheric scattering density used by Sky Volumetric God Rays. Higher values make shafts denser and more opaque-looking.
+	# Default: 0.76
+	# Range: 0.0 ~ 3.0
+	density = 0.76
+	#Number of sparse shadow-map raymarch samples per pixel. Lower values are faster; 32 matches the original maximum-quality sampling. Jitter is applied automatically to reduce banding.
+	# Default: 13
+	# Range: 8 ~ 32
+	raymarchSamples = 13
+	#Distance brightness equalization for volumetric rays. 0 keeps physical path-length accumulation; 100 makes fully lit shafts nearly uniform regardless of how close the scene surface is.
+	# Default: 0.0
+	# Range: 0.0 ~ 100.0
+	rayUniformityPercent = 0.0
+	#Artistic side-angle visibility for volumetric shafts. 0 keeps the original strongly directional phase response; 100 raises side-angle scattering toward a neutral visibility floor without reducing the forward highlight.
+	# Default: 0.0
+	# Range: 0.0 ~ 100.0
+	sideVisibilityPercent = 0.0
+	#Suppresses broad, low-structure volumetric haze created by the artistic Ray Uniformity and Side Visibility boosts without simply lowering Ray Intensity. 0 preserves the original output exactly. Higher values increasingly remove blanket-like screen tint in open views while preserving the physical directional component and shadow-structured shafts. Default: 40%.
+	# Default: 41.0
+	# Range: 0.0 ~ 100.0
+	hazeSuppressionPercent = 41.0
+	#Allow the separate Celestial Entity Shadow Map to occlude volumetric shafts. This only has an effect while Entity Shadows are enabled under Celestial Shadows.
+	entityOcclusion = false
+	#Maximum raymarch distance in blocks. Actual distance is capped by the far sky-shadow cascade coverage.
+	# Default: 144.0
+	# Range: 16.0 ~ 384.0
+	maxDistance = 144.0
+	#Forward-scattering focus. Higher values concentrate the brightest volumetric shafts around the Sun/Moon direction.
+	# Default: 0.53
+	# Range: 0.0 ~ 0.95
+	anisotropy = 0.53
+	#Percent of NeoSkyCelestiaLighting direct color mixed into volumetric rays. 0 is white, 100 fully follows dawn/day/sunset/moon color.
+	# Default: 100.0
+	# Range: 0.0 ~ 100.0
+	celestialColorInfluencePercent = 100.0
+	#Automatically raises only Ray Uniformity and Side Visibility as vanilla skylight at the camera falls. The configured slider values remain the minimum/base at skylight 15. The Full Adaptation Skylight setting controls the skylight level at which both adapted values have already reached 100%. Skylight is sampled every 2 game ticks (~10 Hz) and the response is smoothed over roughly 0.5 seconds. Intensity, Density, Anisotropy and all other volumetric settings are never modified.
+	autoAdaptation = true
+	#Vanilla SKY light level at or below which Auto Adaptation has fully raised Ray Uniformity and Side Visibility to 100%. 15 is the most aggressive setting; 0 waits until complete skylight darkness. The slider is presented from 15 down to 0. Default: 4.
+	# Default: 0
+	# Range: 0 ~ 15
+	fullAdaptationSkylight = 0
+
+#Camera
+[camera]
+	#Enable the cinematic lens flare effect from the Sun and Moon independently from Sky God Rays.
+	lensFlareEnabled = true
+	#Overall intensity multiplier for the entire lens flare effect.
+	# Default: 1.87
+	# Range: 0.0 ~ 3.0
+	flareIntensity = 1.87
+	#Intensity multiplier for the anamorphic horizontal streak only.
+	# Default: 1.0
+	# Range: 0.0 ~ 3.0
+	streakIntensity = 1.0
+	#Length multiplier for the anamorphic horizontal streak.
+	# Default: 1.0
+	# Range: 0.25 ~ 3.0
+	streakLength = 1.0
+	#Width multiplier for the anamorphic horizontal streak.
+	# Default: 1.0
+	# Range: 0.25 ~ 3.0
+	streakWidth = 1.0
+	#How strongly the lens flare splits into red, green and blue channels.
+	# Default: 1.0
+	# Range: 0.0 ~ 3.0
+	chromaticSpread = 1.0
+	#Intensity multiplier for the circular lens ghosts.
+	# Default: 1.0
+	# Range: 0.0 ~ 3.0
+	ghostIntensity = 1.0
+	#Size multiplier for the circular lens ghosts.
+	# Default: 1.0
+	# Range: 0.35 ~ 3.0
+	ghostSize = 1.0
+	#Spacing multiplier that pushes the flare ghosts farther across the screen.
+	# Default: 1.0
+	# Range: 0.35 ~ 3.0
+	flareSpread = 1.0
+
+#Filmic Tonemap
+[tonemap]
+	#Enable the low-cost filmic tonemap integrated into the Sky God Rays composite pass.
+	enabled = true
+	hdrEnabled = false
+	#Exposure compensation in stops before the filmic curve.
+	# Default: 1.14
+	# Range: -2.0 ~ 2.0
+	exposure = 1.14
+	#Strength of the gentle S-curve contrast.
+	# Default: 0.18
+	# Range: 0.0 ~ 1.0
+	contrast = 0.18
+	#How strongly bright highlights roll off instead of clipping to white.
+	# Default: 0.65
+	# Range: 0.0 ~ 1.0
+	highlightCompression = 0.65
+	#Adds a subtle toe to deepen flat shadows without crushing them.
+	# Default: 0.1
+	# Range: 0.0 ~ 1.0
+	shadowDepth = 0.1
+	#Overall color saturation multiplier.
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	saturation = 1.0
+	#Luminance-aware saturation boost that mainly affects muted colors.
+	# Default: 0.18
+	# Range: 0.0 ~ 1.0
+	vibrance = 0.18
+	#Display gamma used around the filmic operation.
+	# Default: 2.2
+	# Range: 1.6 ~ 2.8
+	gamma = 2.2
+	#Blend between the original image and the filmic result.
+	# Default: 1.0
+	# Range: 0.0 ~ 1.0
+	strength = 1.0
+
+#Fog
+[fog]
+	#Enable atmospheric distance fog.
+	fogEnabled = true
+	#Enable restrained Sun and Moon scattering glow, even when distance fog is disabled.
+	fogCelestialScatteringEnabled = false
+	#True extinction multiplier. The shader squares this value so the upper range can produce very dense fog without changing its color toward white.
+	# Default: 7.12
+	# Range: 0.0 ~ 20.0
+	density = 7.12
+	#Brightness of the fog scattering color, independent from extinction/density.
+	# Default: 1.2
+	# Range: 0.25 ~ 1.2
+	scatteringBrightness = 1.2
+	#Maximum luminance allowed for fog color. Preserves hue while preventing dense fog from becoming a white wall.
+	# Default: 1.16
+	# Range: 0.15 ~ 1.2
+	maxBrightness = 1.16
+	#Additional optical density inside nearby chunks.
+	# Default: 0.0
+	# Range: 0.0 ~ 5.0
+	nearDensityBoost = 0.0
+	#Distance over which the nearby density boost builds up.
+	# Default: 55.0
+	# Range: 4.0 ~ 128.0
+	nearBoostRange = 55.0
+	#Tint fog from the shared NeoSkyCelestiaLighting state so dawn, sunset, daytime and moonlight affect its color.
+	dynamicCelestialColor = true
+	#How strongly NeoSkyCelestiaLighting color is mixed into fog when dynamic color is enabled.
+	# Default: 0.63
+	# Range: 0.0 ~ 1.0
+	celestialColorBlend = 0.63
+	#Distance in blocks before the custom fog starts becoming visible.
+	# Default: 8.0
+	# Range: 0.0 ~ 160.0
+	startDistance = 8.0
+	#Distance in blocks over which fog reaches full local strength after its start point. Zero makes it appear almost immediately.
+	# Default: 42.6
+	# Range: 0.0 ~ 64.0
+	nearFade = 42.6
+	#Maximum opacity of the custom fog. Keeping this below one prevents a white wall.
+	# Default: 0.64
+	# Range: 0.0 ~ 1.0
+	maxOpacity = 0.64
+	#How strongly the fog inherits the blue sky gradient instead of a neutral gray.
+	# Default: 0.78
+	# Range: 0.0 ~ 1.0
+	skyTint = 0.78
+	#Intensity of directional Sun and Moon scattering in the fog.
+	# Default: 2.06
+	# Range: 0.0 ~ 5.0
+	scatteringStrength = 2.06
+	#Controls how fog builds with distance. Values below 1 make nearby fog much stronger; values above 1 keep the foreground clearer.
+	# Default: 2.54
+	# Range: 0.35 ~ 3.0
+	distanceCurve = 2.54
+	#Vertical fog thickness in blocks. Larger values let the fog extend higher and make its density change more slowly with altitude.
+	# Default: 81.0
+	# Range: 50.0 ~ 384.0
+	height = 81.0
+
+#Experimental Water
+[water]
+	#Enable Luxium's procedural realistic water. Disabled by default while experimental.
+	enabled = true
+	#Reject refracted samples that would pull foreground geometry through the water surface.
+	depthAwareRefraction = true
+	#Enable the finest texture-driven micro-ripple band. When disabled, the shader skips the extra high-frequency texture sample completely.
+	detailWaves = true
+	#Resolution scale for the expensive water surface shader. The canonical scene color/depth stay native and are sampled directly; below 1.0 only the costly WATER material pass is rasterized at reduced resolution, then native WATER geometry resolves it with one filtered lookup. Non-water terrain remains full resolution.
+	# Default: 0.45
+	# Range: 0.25 ~ 1.0
+	renderScale = 0.45
+	#Strength of the packed micro-ripple normal field. Geometry remains perfectly flat.
+	# Default: 0.44
+	# Range: 0.0 ~ 5.0
+	waveStrength = 0.44
+	#Spatial frequency multiplier for the irregular micro-ripple field.
+	# Default: 6.49
+	# Range: 0.25 ~ 10.0
+	waveScale = 6.49
+	#Animation speed multiplier for the moving micro-ripple field.
+	# Default: 4.07
+	# Range: 0.0 ~ 6.0
+	waveSpeed = 4.07
+	#Strength of the finest high-frequency micro-ripple band when Detail Waves is enabled.
+	# Default: 0.58
+	# Range: 0.0 ~ 1.0
+	detailStrength = 0.58
+	#Screen-space refraction amount. This is not SSR and performs no reflection tracing.
+	# Default: 3.27
+	# Range: 0.0 ~ 4.0
+	refractionStrength = 3.27
+	#Beer-Lambert absorption/scattering strength with water thickness.
+	# Default: 2.34
+	# Range: 0.0 ~ 3.0
+	absorptionStrength = 2.34
+	#Approximate depth in blocks over which water transitions from shallow to deep appearance.
+	# Default: 2.0
+	# Range: 2.0 ~ 48.0
+	visibilityDepth = 2.0
+	#Extra surface presence at grazing view angles. No reflection sample is used.
+	# Default: 1.5
+	# Range: 0.0 ~ 1.5
+	fresnelStrength = 1.5
+	#Shape of the grazing-angle Fresnel response.
+	# Default: 3.9
+	# Range: 1.0 ~ 10.0
+	fresnelPower = 3.9
+	#Minimum surface tint mixed over shallow refracted water.
+	# Default: 0.07
+	# Range: 0.0 ~ 0.6
+	surfaceOpacity = 0.07
+	#Sun/moon specular highlight intensity.
+	# Default: 2.0
+	# Range: 0.0 ~ 2.0
+	specularStrength = 2.0
+	#Sun/moon microfacet glint sharpness. Higher values produce a tighter highlight while the finite roughness floor keeps the highlight water-like instead of a single plastic dot.
+	# Default: 281.0
+	# Range: 16.0 ~ 512.0
+	specularSharpness = 281.0
+	#Enable water-only screen-space reflections. Disabled by default. SSR traces the already-rendered main scene color/depth and never renders the world a second time.
+	ssrEnabled = true
+	#Strength of valid screen-space reflection hits before Fresnel/view-angle weighting.
+	# Default: 1.03
+	# Range: 0.0 ~ 2.0
+	ssrStrength = 1.03
+	#Maximum view-space distance in blocks traced by water SSR. Longer rays can reflect farther terrain but cost the same number of samples at lower spatial precision.
+	# Default: 45.0
+	# Range: 4.0 ~ 128.0
+	ssrMaxDistance = 45.0
+	#Depth thickness accepted as a screen-space SSR hit. Raise this if thin/distant reflections have holes; lower it if reflections stick to unrelated geometry.
+	# Default: 2.0
+	# Range: 0.02 ~ 2.0
+	ssrThickness = 2.0
+	#Width of the screen-edge fade used to hide SSR rays leaving the visible scene.
+	# Default: 0.01
+	# Range: 0.01 ~ 0.4
+	ssrEdgeFade = 0.01
+
+#Shared Screen-Space Reflections
+[ssr]
+	#Global screen-space reflection trace quality shared by water, command-created rain puddles, and Wet Surfaces. Controls ray steps and hit refinement, not whether a material uses SSR.
+	# Default: 0.4
+	# Range: 0.25 ~ 1.0
+	quality = 0.4
+
+#Experimental Rain Puddles
+[rainPuddles]
+	#Maximum virtual puddle depth in blocks. The PNG grayscale map scales this value; geometry remains on the block surface.
+	# Default: 0.195
+	# Range: 0.005 ~ 0.2
+	maxDepth = 0.195
+	#Exponent applied to the grayscale depth map. Above 1 emphasizes deeper centers while keeping thin edges shallow.
+	# Default: 2.95
+	# Range: 0.35 ~ 3.0
+	depthCurve = 2.95
+	#How much the underlying block darkens under the wet fringe and puddle body.
+	# Default: 0.52
+	# Range: 0.0 ~ 0.6
+	wetDarkening = 0.52
+	#Visual coverage of the puddle material. Lower values reveal more of the original block while preserving depth-driven wetness.
+	# Default: 1.0
+	# Range: 0.1 ~ 1.0
+	surfaceOpacity = 1.0
+	#Width and softness of the transition from dry block to wet fringe to visible water.
+	# Default: 0.51
+	# Range: 0.0 ~ 1.0
+	edgeSoftness = 0.51
+	#Strength of packed micro-normal ripples on the puddle surface. Does not displace geometry.
+	# Default: 0.05
+	# Range: 0.0 ~ 2.0
+	waveStrength = 0.05
+	#Spatial frequency of the puddle micro-ripple field.
+	# Default: 9.15
+	# Range: 0.25 ~ 10.0
+	waveScale = 9.15
+	#Animation speed of the small moving puddle surface ripples.
+	# Default: 1.64
+	# Range: 0.0 ~ 4.0
+	waveSpeed = 1.64
+	#Strength of procedural circular rain rings layered over the micro-normal field.
+	# Default: 0.46
+	# Range: 0.0 ~ 2.0
+	rippleStrength = 0.46
+	#Screen-space distortion of the block color seen through the virtual puddle depth.
+	# Default: 2.63
+	# Range: 0.0 ~ 3.0
+	refractionStrength = 2.63
+	#Enable non-planar screen-space reflections for command-created rain puddles. Uses the already-rendered scene color/depth only.
+	ssrEnabled = false
+	#Strength of valid puddle SSR hits after Fresnel and confidence weighting.
+	# Default: 1.03
+	# Range: 0.0 ~ 2.0
+	ssrStrength = 1.03
+	#Maximum screen-space reflection ray distance in blocks for puddles.
+	# Default: 45.0
+	# Range: 4.0 ~ 96.0
+	ssrMaxDistance = 45.0
+	#Depth crossing tolerance for accepting puddle SSR hits.
+	# Default: 2.0
+	# Range: 0.02 ~ 2.0
+	ssrThickness = 2.0
+	#Fade width near screen borders where puddle SSR naturally loses information.
+	# Default: 0.19
+	# Range: 0.01 ~ 0.4
+	ssrEdgeFade = 0.19
+
+#Experimental Wet Surfaces
+[wet]
+	#Apply Luxium's wet-film material to visible upward-facing SOLID terrain surfaces. This is a screen-space material pass and does not scan blocks on the CPU.
+	enabled = false
+	#Virtual optical wet-film depth in blocks. Geometry remains unchanged; this scales refraction and depth-driven shading.
+	# Default: 0.2
+	# Range: 0.005 ~ 0.2
+	maxDepth = 0.2
+	#Exponent applied to the procedural wet depth field. Higher values emphasize the deeper-looking parts of the film.
+	# Default: 3.0
+	# Range: 0.35 ~ 3.0
+	depthCurve = 3.0
+	#How much the underlying solid terrain darkens under the wet film.
+	# Default: 0.6
+	# Range: 0.0 ~ 0.6
+	wetDarkening = 0.6
+	#Visual presence of the wet material over the original terrain color.
+	# Default: 1.0
+	# Range: 0.1 ~ 1.0
+	surfaceOpacity = 1.0
+	#Softness of the upward-surface selection and blend around geometric edges.
+	# Default: 0.62
+	# Range: 0.0 ~ 1.0
+	edgeSoftness = 0.62
+	#Strength of packed micro-normal ripples on globally wet terrain. No geometry displacement is performed.
+	# Default: 0.05
+	# Range: 0.0 ~ 2.0
+	waveStrength = 0.05
+	#Spatial frequency of the moving wet micro-normal field.
+	# Default: 9.15
+	# Range: 0.25 ~ 10.0
+	waveScale = 9.15
+	#Animation speed of the moving wet micro-normal layers.
+	# Default: 1.64
+	# Range: 0.0 ~ 4.0
+	waveSpeed = 1.64
+	#Strength of procedural circular rain rings on wet terrain.
+	# Default: 0.46
+	# Range: 0.0 ~ 2.0
+	rippleStrength = 0.46
+	#Screen-space distortion of terrain color through the virtual wet film.
+	# Default: 2.71
+	# Range: 0.0 ~ 3.0
+	refractionStrength = 2.71
+	#Strength of Luxium's analytic sky/environment fallback. It fills missing SSR and keeps wet-film normals readable at near-normal camera angles without a planar reflection pass.
+	# Default: 1.03
+	# Range: 0.0 ~ 2.0
+	environmentReflectionStrength = 1.03
+	#Strength of the bounded sun/moon microfacet highlight on Wet Surfaces. Uses Luxium celestial direction/color and reacts to micro waves and rain rings.
+	# Default: 2.0
+	# Range: 0.0 ~ 2.0
+	celestialSpecularStrength = 2.0
+	#Minimum dielectric wet sheen at near-normal viewing angles. This does not raise SSR itself; it only prevents the wet film from visually disappearing when looking downward.
+	# Default: 0.145
+	# Range: 0.0 ~ 0.25
+	sheenFloor = 0.145
+	#Strength of subtle lighting contrast produced by rain-ring and micro-normal slopes. It modulates lighting from the normal rather than drawing bright ring decals.
+	# Default: 2.0
+	# Range: 0.0 ~ 2.0
+	rippleHighlightStrength = 2.0
+	#Enable non-planar SSR for globally wet terrain. Rays trace the final visible scene depth; no mirrored camera or second world render is used.
+	ssrEnabled = true
+	#Strength of valid wet-surface SSR hits after Fresnel and confidence weighting.
+	# Default: 2.0
+	# Range: 0.0 ~ 2.0
+	ssrStrength = 2.0
+	#Maximum screen-space reflection ray distance in blocks for Wet Surfaces.
+	# Default: 4.0
+	# Range: 4.0 ~ 96.0
+	ssrMaxDistance = 4.0
+	#Depth crossing tolerance for accepting Wet Surfaces SSR hits.
+	# Default: 2.0
+	# Range: 0.02 ~ 2.0
+	ssrThickness = 2.0
+	#Fade width near screen borders where Wet Surfaces SSR loses visible scene information.
+	# Default: 0.01
+	# Range: 0.01 ~ 0.4
+	ssrEdgeFade = 0.01
+
+#LSR / Luxium Spatial Resolution
+[lsr]
+	#Enable Luxium Spatial Resolution. The main Minecraft + Luxium world is rendered at a reduced internal resolution, then reconstructed to the native framebuffer before the live first-person hand and GUI. Disabled by default.
+	enabled = false
+	#Internal world render scale. 0.67 renders roughly 45% as many world pixels as native resolution. Lower values improve GPU performance but reduce fine texture detail. Intended range is 0.50 to 0.85.
+	# Default: 0.71
+	# Range: 0.5 ~ 0.85
+	renderScale = 0.71
+	#Edge-adaptive reconstruction sharpness. 0 disables added sharpening; higher values restore more apparent texture detail after upscale but can produce ringing when pushed too far.
+	# Default: 1.0
+	# Range: 0.0 ~ 1.0
+	sharpness = 1.0
+
+#TFR / Temporal Frame Reprojection
+[tfr]
+	#Enable Luxium temporal frame reconstruction. Luxium always uses a fixed REAL/SYNTH cadence: one complete Minecraft + Luxium world frame followed by one reconstructed frame. In world-render-limited scenes this typically raises presented FPS by roughly 1.5x, though the exact gain depends on the GPU/CPU bottleneck. HUD, GUI and first-person hand remain live. Disabled by default.
+	enabled = false
+	#How strongly camera motion is applied to the reconstructed frame. 1.0 uses the full depth-based camera reprojection; lower values reduce warping at the cost of visible image lag/ghosting.
+	# Default: 1.0
+	# Range: 0.0 ~ 1.0
+	reprojectionStrength = 1.0
+	#Spatially stabilizes the already reprojected history sample. Unlike the old implementation this no longer mixes unwarped history, so increasing it softens synthetic-frame shimmer without deliberately adding camera-lag ghosting.
+	# Default: 0.06
+	# Range: 0.0 ~ 0.35
+	historyStability = 0.06
+	#Camera movement in blocks from the last real frame that forces an immediate real render instead of attempting a bad reprojection. Lower values are safer; higher values preserve more synthetic frames during fast movement.
+	# Default: 9.25
+	# Range: 0.25 ~ 16.0
+	cameraCutDistance = 9.25
+	#Camera rotation in degrees from the last real frame that forces an immediate real render. This prevents severe smearing after very fast mouse turns or camera cuts.
+	# Default: 14.0
+	# Range: 5.0 ~ 90.0
+	cameraCutAngle = 14.0
+
+[grass]
+	enabled = false
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	strength = 1.0
+	# Default: 1.0
+	# Range: 0.0 ~ 3.0
+	speed = 1.0
+	# Default: 0.65
+	# Range: 0.0 ~ 2.0
+	gustStrength = 0.65
+	# Default: 64
+	# Range: 16 ~ 192
+	distance = 64
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	grassStrength = 1.0
+	# Default: 0.55
+	# Range: 0.0 ~ 2.0
+	leavesStrength = 0.55
+	# Default: 0.65
+	# Range: 0.0 ~ 2.0
+	aquaticStrength = 0.65
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	bendStrength = 1.0
+
+#Opaque Ice
+[opaqueIce]
+	#Render only vanilla minecraft:ice in the SOLID chunk layer instead of TRANSLUCENT. This makes normal ice fully opaque and removes translucent sorting/blending/overdraw for it, which can improve performance in large frozen areas. This does not affect frosted_ice, packed_ice, blue_ice, water, glass, or any other block. Disabled by default.
+	enabled = true
+
+[debugHud]
+	enabled = false
+	fps = true
+	memory = true
+	allocated = false
+	#Allowed Values: TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT
+	position = "TOP_RIGHT"
+	# Default: 4
+	# Range: 0 ~ 200
+	offsetX = 4
+	# Default: 4
+	# Range: 0 ~ 200
+	offsetY = 4
+	# Default: 1.0
+	# Range: 0.1 ~ 5.0
+	textScale = 1.0
+	# Default: 0.5
+	# Range: 0.1 ~ 2.0
+	updateSeconds = 0.5
+
+#UI
+[ui]
+	#Set to true after the alpha warning screen has been acknowledged. Do not change manually.
+	alphaWarningShown = false

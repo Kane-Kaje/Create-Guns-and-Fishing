@@ -1,0 +1,26 @@
+filename = 'signpost-neoforge-1.21.1-2.04.1.jar'
+name = 'Signpost'
+side = 'both'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21', '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '2.04.1'
+
+[download]
+hash = 'df625b7c9d33800e15402751b5802125fccc0bbf235cdc27afc337b27ba6471873d59d4a162123e8f6ef335a503251c5dfed62bd402c8385a5f538b35c8c4578'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/twy9eWkt/versions/C227pNIJ/signpost-neoforge-1.21.1-2.04.1.jar'
+
+[update.modrinth]
+mod-id = 'twy9eWkt'
+version = 'C227pNIJ'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'QDNS5oAT'
+type = 'OPTIONAL'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'LOpKHB2A'
+type = 'OPTIONAL'

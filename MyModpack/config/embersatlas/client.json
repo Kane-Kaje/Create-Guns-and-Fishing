@@ -1,0 +1,11 @@
+{
+  "shape": "CIRCLE",
+  "size": 96,
+  "enlargedSize": 190,
+  "anchor": "TOP_LEFT",
+  "offsetY": 22,
+  "opacity": 0.8,
+  "waypointMaxDistance": 2400,
+  "waypointMinDistance": 64,
+  "deathMarkersKeep": 2
+}

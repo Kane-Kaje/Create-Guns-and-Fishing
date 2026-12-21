@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "preset": "HIGH",
+  "distanceChunks": 1024,
+  "bandBlocks": 4096,
+  "treeBlocks": 2048,
+  "shadows": true,
+  "coarseBlocks": 256,
+  "slot": "A",
+  "noticesDismissed": [],
+  "asked": true
+}

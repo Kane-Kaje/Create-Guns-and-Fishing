@@ -1,0 +1,22 @@
+filename = 'punchy-moves-1.1-neoforge-1.21.1.jar'
+name = 'Punchy! Moves'
+side = "both"
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Beta'
+x-prismlauncher-version-number = '1.1'
+
+[download]
+hash = '07b9a5856b5b02ef6b6516125d4add6c95ef13e715939ce155c500761d40569abf0b83062ec191a8481dd7bd9e77fbed4d76fe30e6692a5762c603a63ae2140a'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/mzgtK8pY/versions/v5lZ9SXt/punchy-moves-1.1-neoforge-1.21.1.jar'
+
+[update.modrinth]
+mod-id = 'mzgtK8pY'
+version = 'v5lZ9SXt'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'fQdwNxte'
+type = 'REQUIRED'

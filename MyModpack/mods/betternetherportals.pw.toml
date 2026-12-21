@@ -1,0 +1,19 @@
+filename = 'better_nether_portals-1.21.1-1.0.0.jar'
+name = 'Better Nether Portals'
+side = 'both'
+x-prismlauncher-dependencies = []
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '1.0.0'
+
+[download]
+hash = '84e134c84bf61ac8ad47a0ac43940a22ee91118eafe16b360e23df3542e14aee79d28705f7095e6c64471de4faa1b0ee1d1eee890127367bdbe516b90ca9dba6'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/bi0HAGC0/versions/kiCucry9/better_nether_portals-1.21.1-1.0.0.jar'
+
+[update.modrinth]
+mod-id = 'bi0HAGC0'
+version = 'kiCucry9'
