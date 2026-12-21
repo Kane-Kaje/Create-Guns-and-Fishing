@@ -1,10 +1,6 @@
 hash-format = "sha256"
 
 [[files]]
-file = "TEST TXT TEXT.txt"
-hash = "c93dcd4c6cd1c087c6f18ceb3680d63e38783283e94e245f3a8492cf7ccc24cf"
-
-[[files]]
 file = "config/DistantHorizons.toml"
 hash = "38c70a674f962fc621da1f168f11b2a5e493890c6452e9f0c17c90221b693d16"
 
@@ -449,10 +445,6 @@ file = "config/goblintraders-entities.toml"
 hash = "c4ffc503db1f48b2c654e92d666927d34b5243751376f33deb18013a3fe2183d"
 
 [[files]]
-file = "config/goblintraders-entities.toml.bak"
-hash = "825b9868fd4f4cbe92c8d2d32fef8afa95e8e893aad617161a3dc8666b786fd3"
-
-[[files]]
 file = "config/icys-better-horses.json"
 hash = "e86b2595c2ecda9697acc26e42bc55111ba5df5e1c2e741b412514dd1091b83a"
 
@@ -561,34 +553,6 @@ file = "config/last-world-panorama.json"
 hash = "c8fff37ad782f9e7763fee7988aa4ed4c1d5f8d936be6fc85c6d4994e28b7d1d"
 
 [[files]]
-file = "config/last-world-panorama/screenshots/panorama_0.png"
-hash = "9deb325003df351ab7bbb011e61d7adefe50f292856d06af2df0c9153c9381ae"
-
-[[files]]
-file = "config/last-world-panorama/screenshots/panorama_1.png"
-hash = "9deb325003df351ab7bbb011e61d7adefe50f292856d06af2df0c9153c9381ae"
-
-[[files]]
-file = "config/last-world-panorama/screenshots/panorama_2.png"
-hash = "9deb325003df351ab7bbb011e61d7adefe50f292856d06af2df0c9153c9381ae"
-
-[[files]]
-file = "config/last-world-panorama/screenshots/panorama_3.png"
-hash = "9deb325003df351ab7bbb011e61d7adefe50f292856d06af2df0c9153c9381ae"
-
-[[files]]
-file = "config/last-world-panorama/screenshots/panorama_4.png"
-hash = "9deb325003df351ab7bbb011e61d7adefe50f292856d06af2df0c9153c9381ae"
-
-[[files]]
-file = "config/last-world-panorama/screenshots/panorama_5.png"
-hash = "9deb325003df351ab7bbb011e61d7adefe50f292856d06af2df0c9153c9381ae"
-
-[[files]]
-file = "config/libtooltips-client-1.toml.bak"
-hash = "16f3c870c09819d23fdf138f630852ed523a8a92c0101ab215d78fa38f3412a0"
-
-[[files]]
 file = "config/libtooltips-client.toml"
 hash = "3d22c035f212734ebac6ce02312424a0e16a075a9e0b6d1a46d4cf17ff580b36"
 
@@ -607,10 +571,6 @@ hash = "cc36be52c5d6463ce684d2d41e16eec61e5d3934fd9cc6db94c59e231082d6e8"
 [[files]]
 file = "config/maps3d-server.properties"
 hash = "0a9a699522fc327b90c1ec8f4c4b645ea56d62e7f4dacd1fe257cbd731d12d2d"
-
-[[files]]
-file = "config/merchant_orders-common-1.toml.bak"
-hash = "1b52be2f5980c84f87c7e1fa437dc33e4381797fc0d9cc4877c4a773c5867a44"
 
 [[files]]
 file = "config/merchant_orders-common.toml"
@@ -643,10 +603,6 @@ hash = "dd545602d84861d3c9bf7f23e751a44a89d43560a6d8827dd212f45cfd357863"
 [[files]]
 file = "config/modonomicon-client.toml"
 hash = "f7301ac5c174fd4958b6a7bbca7d6211da2f4ac83f85ef87e55461a2110f9044"
-
-[[files]]
-file = "config/moonlight-client-1.toml.bak"
-hash = "3d9cecd301af49a22a2becbd88fbe0b71ff282b22e68e4cb7741d109685636ee"
 
 [[files]]
 file = "config/moonlight-client.toml"
@@ -745,20 +701,12 @@ file = "config/punchy_moves/tutorial_seen_v1"
 hash = "47a8dea66db04a6f2a18b6e27ef53a56f2122c0733e67f3908f1485fe1d4547f"
 
 [[files]]
-file = "config/railways-client-1.toml.bak"
-hash = "acb53d1890859db772be80af7a3fea68e5df9caf5250d5aa5894e408077d7e91"
-
-[[files]]
 file = "config/railways-client.toml"
 hash = "3050e460327f400654d8853f26e267e7c47d28312a42262985764b29998a5676"
 
 [[files]]
 file = "config/railways-common.toml"
 hash = "cb0af90a705f48886a1c4ec970dfeb70e91d6961f561b5f1d5a31f5e0cc1edd5"
-
-[[files]]
-file = "config/railways-server-1.toml.bak"
-hash = "01d1370950239d1a78d2b166652e0ad7dce25d9e89e46565edc3021bec71e206"
 
 [[files]]
 file = "config/railways-server.toml"
@@ -785,16 +733,8 @@ file = "config/seedgen.json"
 hash = "7558692eff4cc4e15f8ce853d2ee557443d90b32a6680b25b7e1a9ca7ba77346"
 
 [[files]]
-file = "config/selling_bin-client-1.toml.bak"
-hash = "638b02fb58f2a76cc7f281fd8e40129ff47f758ee9bc3e735b2fcfade03e204a"
-
-[[files]]
 file = "config/selling_bin-client.toml"
 hash = "4d2801b160336628f4d487e91f3ffc5e3b625c394ff7ee302dcfd5c5bf6391fa"
-
-[[files]]
-file = "config/selling_bin-server-1.toml.bak"
-hash = "4066c5339cd925118e1a307727a9e37386a325fd257bdbd8f9298655571c95cd"
 
 [[files]]
 file = "config/selling_bin-server.toml"
@@ -897,16 +837,8 @@ file = "config/sprezfarview.json"
 hash = "b359c22a5a90474b9f47bfa13afd2b36d7cc84fb0d5fc7ecfc7a3a28bf74f208"
 
 [[files]]
-file = "config/starcatcher-client-1.toml.bak"
-hash = "5ba2d3e0170f957bf94c8dc06f83a1a92e0b256fd7e04011c0f57a6d32cdf2c8"
-
-[[files]]
 file = "config/starcatcher-client.toml"
 hash = "183f7bcbc15af22fb2aa882af16da9299f333e9c87f04aa25679112adb309590"
-
-[[files]]
-file = "config/starcatcher-server-1.toml.bak"
-hash = "d80bc2daa7c7e629d79ae344dbbc0864e9187000e176f5d6c8d77c2524529d5e"
 
 [[files]]
 file = "config/starcatcher-server.toml"
@@ -917,32 +849,8 @@ file = "config/structurify.json"
 hash = "c558a908d9cf0d5c3a5473394214e41fd921b1320313a92f07aca71b1537fcc4"
 
 [[files]]
-file = "config/structurify/structurify_backup_2026-12-21_13-29-48.json"
-hash = "315d0231b47f90ed683fbac3c796db949f613785147ce6830b0428cdcb4a994a"
-
-[[files]]
-file = "config/structurify/structurify_backup_2026-12-21_13-33-07.json"
-hash = "14ecead4ea35b3817c053e3a5aea5bf91be3ade6786f39be51ad0d8ef7376aee"
-
-[[files]]
-file = "config/structurify/structurify_backup_2026-12-21_13-34-05.json"
-hash = "e899cdf180a73ea94bcdbea13024b7397fd3a7ec825bc5f8124a20242744cc7c"
-
-[[files]]
-file = "config/structurify/structurify_backup_2026-12-21_13-35-07.json"
-hash = "236771b08ff6202633bbdfd80167d39c3ca92f2bd17241b29ca4cf71c1ed9c8f"
-
-[[files]]
-file = "config/structurify/structurify_backup_2026-12-21_13-35-19.json"
-hash = "b89a487cd746f6482c4e70b9b03517540d7928914ff5a4e6c2439e17d0f0e4cf"
-
-[[files]]
 file = "config/supplementaries-client.toml"
 hash = "6cdc1e654ec009f8aee1d01d85792d3455981faac8df0d84c9dad4f8bc3d5a82"
-
-[[files]]
-file = "config/supplementaries-common-1.toml.bak"
-hash = "5d41aeb22dee7ccaed30eeca0a2bbd9f00f7dd96c96b25ea103df3b00bb30031"
 
 [[files]]
 file = "config/supplementaries-common.toml"
@@ -1007,26 +915,6 @@ hash = "31e78df15ea394de05862d3b24c5031ea3eddf102cd117834f62acd3491314e6"
 [[files]]
 file = "config/waystones-common.toml"
 hash = "092f85fe5725165c772353be3bfcd190d75685865781ae5abb51bd8e0ba43f02"
-
-[[files]]
-file = "config/witherreincarnated/client-1.toml.bak"
-hash = "82c1ee827a0337e3348427e0cff1dff9df9983cd9a56f307ac7935f1514560c2"
-
-[[files]]
-file = "config/witherreincarnated/client-2.toml.bak"
-hash = "82c1ee827a0337e3348427e0cff1dff9df9983cd9a56f307ac7935f1514560c2"
-
-[[files]]
-file = "config/witherreincarnated/client-3.toml.bak"
-hash = "82c1ee827a0337e3348427e0cff1dff9df9983cd9a56f307ac7935f1514560c2"
-
-[[files]]
-file = "config/witherreincarnated/client-4.toml.bak"
-hash = "82c1ee827a0337e3348427e0cff1dff9df9983cd9a56f307ac7935f1514560c2"
-
-[[files]]
-file = "config/witherreincarnated/client-5.toml.bak"
-hash = "82c1ee827a0337e3348427e0cff1dff9df9983cd9a56f307ac7935f1514560c2"
 
 [[files]]
 file = "config/witherreincarnated/client.toml"
