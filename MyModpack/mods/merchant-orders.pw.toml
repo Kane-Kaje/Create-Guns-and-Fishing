@@ -1,17 +1,11 @@
-filename = 'MerchantOrders-NeoForge-1.21.1-1.4.0.jar'
-name = 'Merchant Orders'
-side = 'both'
-x-prismlauncher-dependencies = []
-x-prismlauncher-loaders = [ 'neoforge' ]
-x-prismlauncher-lock-update = false
-x-prismlauncher-mc-versions = [ '1.21.1' ]
-x-prismlauncher-release-type = 'Release'
-x-prismlauncher-version-number = 'MerchantOrders-NeoForge-1.21.1-1.4.0.jar'
+filename = "MerchantOrders-NeoForge-1.21.1-1.4.0.jar"
+name = "Merchant Orders"
+side = "both"
 
 [download]
-hash = '2f41ff914d5cee70c965152278d6d675a246ad03'
-hash-format = 'sha1'
-mode = 'metadata:curseforge'
+hash = "2f41ff914d5cee70c965152278d6d675a246ad03"
+hash-format = "sha1"
+mode = "metadata:curseforge"
 
 [update.curseforge]
 file-id = 10278071

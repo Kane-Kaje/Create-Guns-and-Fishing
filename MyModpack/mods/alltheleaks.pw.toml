@@ -1,17 +1,11 @@
-filename = 'alltheleaks-1.1.16-1.21.1-neoforge.jar'
-name = 'AllTheLeaks (Memory Leak Fix)'
-side = 'both'
-x-prismlauncher-dependencies = []
-x-prismlauncher-loaders = [ 'neoforge' ]
-x-prismlauncher-lock-update = false
-x-prismlauncher-mc-versions = [ '1.21.1' ]
-x-prismlauncher-release-type = 'Release'
-x-prismlauncher-version-number = 'alltheleaks-1.1.16+1.21.1-neoforge.jar'
+filename = "alltheleaks-1.1.16-1.21.1-neoforge.jar"
+name = "AllTheLeaks (Memory Leak Fix)"
+side = "both"
 
 [download]
-hash = '216772b6278e0d99208517a9207721318903f1e5'
-hash-format = 'sha1'
-mode = 'metadata:curseforge'
+hash = "216772b6278e0d99208517a9207721318903f1e5"
+hash-format = "sha1"
+mode = "metadata:curseforge"
 
 [update.curseforge]
 file-id = 9498307
