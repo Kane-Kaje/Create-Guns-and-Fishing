@@ -1,19 +1,13 @@
-filename = 'fwa+1.21.1-neoforge-1.3.14.jar'
-name = 'Fancy World Animations [FWA]'
-side = 'client'
-x-prismlauncher-dependencies = []
-x-prismlauncher-loaders = [ 'neoforge' ]
-x-prismlauncher-lock-update = true
-x-prismlauncher-mc-versions = [ '1.21.1' ]
-x-prismlauncher-release-type = 'Release'
-x-prismlauncher-version-number = '1.3.14'
+name = "Fancy World Animations [FWA]"
+filename = "fwa+1.21.1-neoforge-1.3.18.jar"
+side = "client"
 
 [download]
-hash = 'f1772d937bf259ae42239333ceaf862cb8e3e022339d8109f9c895497f3eefe4cea87dd65f3e69fc9d6c3b22f33e7a93fe8879dea38067d564a140515c367518'
-hash-format = 'sha512'
-mode = 'url'
-url = 'https://cdn.modrinth.com/data/IAzUFvS6/versions/lVcTMYsA/fwa%2B1.21.1-neoforge-1.3.14.jar'
+url = "https://cdn.modrinth.com/data/IAzUFvS6/versions/1jt5pLc5/fwa%2B1.21.1-neoforge-1.3.18.jar"
+hash-format = "sha512"
+hash = "45c997f4327137b7c7fb5948a81d695bb59bdee8792a79a607dab0019e149604665abc9064087b031b7830f95f47c86bf84b87834eb65329f09df2952c92d839"
 
+[update]
 [update.modrinth]
-mod-id = 'IAzUFvS6'
-version = 'lVcTMYsA'
+mod-id = "IAzUFvS6"
+version = "1jt5pLc5"

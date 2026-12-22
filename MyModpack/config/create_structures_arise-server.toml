@@ -4,13 +4,13 @@
 	#Global spawn density multiplier. 1.0 keeps original spacing, values above 1.0 spawn more often, values below 1.0 spawn less often, and 0 blocks generation. Live reload affects newly generated chunks only.
 	# Default: 1.0
 	# Range: 0.0 ~ 1000.0
-	spawn_multiplier = 0.8
+	spawn_multiplier = 0.25
 
 [spawn_rates]
 	#Additional global multiplier for all Create Structures Arise structure spawn rates. 1.0 preserves current behavior, lower values make structures less frequent, and 0 blocks generation. Live reload affects newly generated chunks only.
 	# Default: 1.0
 	# Range: 0.0 ~ 1000.0
-	global_structure_multiplier = 1.0
+	global_structure_multiplier = 0.5
 
 [debug]
 	#When true, logs whenever a Create Structures Arise structure is blocked by this config.
