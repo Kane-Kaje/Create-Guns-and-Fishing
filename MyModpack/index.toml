@@ -641,6 +641,10 @@ file = "config/neoforge-server.toml"
 hash = "b1e3b38d612295f8d9dfa0fbdb538a992b7a1a3b7a766c491b4e9fdf3823396f"
 
 [[files]]
+file = "config/ntgl-common.toml"
+hash = "d1712ccab3a82ca51164be3af07fb85e8bfde9efa4701fb4dcd886b97c5146d0"
+
+[[files]]
 file = "config/obscuria/ancient_remnants-common.toml"
 hash = "5fa8383758e7121551140b0005f6cc2475d2d4776675494b8a3e12af520e5197"
 
@@ -1142,6 +1146,11 @@ hash = "106c309cffae590f53c870acff3f77f4af3d56afa26e259e7a8d252aa46d43e6"
 metafile = true
 
 [[files]]
+file = "mods/cgs.pw.toml"
+hash = "dae8f38fa94bb1ce2108bf60fcce95eed3b5e9a3deb6759093a217e9b192f5ac"
+metafile = true
+
+[[files]]
 file = "mods/charm-of-undying.pw.toml"
 hash = "09835e13d0c51a82584b941597160ee6876066d8869e8c7a85f104d8742ba1f3"
 metafile = true
@@ -1437,16 +1446,6 @@ hash = "69cedb789f9d4d7639b77ec1e437ba9545e3909c7b219a8729c17b4874f8486e"
 metafile = true
 
 [[files]]
-file = "mods/irons-artifice.pw.toml"
-hash = "21cde2623242fbd216d5df4bd81b1f771fd0a5bc298eed190a27974443d85dc7"
-metafile = true
-
-[[files]]
-file = "mods/irons-lib.pw.toml"
-hash = "6f61c60f41901d301db46b33197ca7ffea3b56f77e697ecff0b5555ce3a58b64"
-metafile = true
-
-[[files]]
 file = "mods/items-displayed-forge.pw.toml"
 hash = "ba98433b6b62f39330f222e35b9b02b5b78171d93a2fba4ee345a0c8ea1bfa3b"
 metafile = true
@@ -1564,6 +1563,11 @@ metafile = true
 [[files]]
 file = "mods/naturalist.pw.toml"
 hash = "f199853d7a4e73e8b16a95d8322514cdb930d6bee88b255968f31e19aaad0a33"
+metafile = true
+
+[[files]]
+file = "mods/ntgl.pw.toml"
+hash = "7932fbacc370edc6fd2577784800fd3d8baf7ceffa7d8ef0ac927ec13a62f16a"
 metafile = true
 
 [[files]]
