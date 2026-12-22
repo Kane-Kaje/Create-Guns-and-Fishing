@@ -286,9 +286,9 @@
     },
 	{
 	  "name": "create_structures_overhaul:structures",
-      "spacing": 160,
-      "separation": 45,
-      "frequency": 0.20,
+      "spacing": 105,
+      "separation": 40,
+      "frequency": 0.2,
       "override_global_spacing_and_separation_modifier": true
 	}
   ],

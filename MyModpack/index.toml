@@ -438,7 +438,7 @@ hash = "e23abad0221d22c6e5776dc14fd1ca88c54d182e2a6ee59c8892a5afb879cba3"
 
 [[files]]
 file = "config/global_packs.toml"
-hash = "e521baea8cde5a275585c7063fa3272b79a303c73e4efb1d509a638914e1299e"
+hash = "5e31ebff8493b9a3a93c83af6deb0b1d2ead1dc740475c885b1fcc824ec0bdd7"
 
 [[files]]
 file = "config/goblintraders-entities.toml"
@@ -459,14 +459,6 @@ hash = "4330d23f42853a5bc6418f7ed957dee137f4b132b971e6b1dd7f3d4924072484"
 [[files]]
 file = "config/immersiveui.yaml"
 hash = "211e33cd21a250cf2112b294d889eeeec58ac40aeac0ed0f7913c7b59c20da34"
-
-[[files]]
-file = "config/irons_artifice-client.toml"
-hash = "90183b6f1cf7f48e119e82ab297ce6eddfc3193987e6a39cfc095fd780a9f96d"
-
-[[files]]
-file = "config/irons_artifice-server.toml"
-hash = "f7f6e254876cbbca4b408aa3dd54bb9eeb3844b732cc68515e11a9df95ac9348"
 
 [[files]]
 file = "config/iteminteractions-client.toml"
@@ -657,10 +649,6 @@ file = "config/olympus.toml"
 hash = "2ceb17d7a6640c62519b5e205b9da26f9db42f6f9cdfa1b963d5ab60e09dec41"
 
 [[files]]
-file = "config/overlapless-common.toml"
-hash = "4eb269f141e11fb7c0b0cce65f0ec92821f17c233e43ed37b828409007a11235"
-
-[[files]]
 file = "config/ponder-client.toml"
 hash = "55affffe67e84dfe11e590769e235aee999b77f9484a3adf7ee8247a9f3d35ba"
 
@@ -817,10 +805,6 @@ file = "config/spark/config.json"
 hash = "b071042d4a9730310e33e26d1d9a28f2012c52aa512b7c5110b496dcd8fd17aa"
 
 [[files]]
-file = "config/sparsestructures.json5"
-hash = "c7ff25e068dca32f204035cdadc463d6c94e097d22aba40fb11a6dc20df4f4ba"
-
-[[files]]
 file = "config/sprezfarview-server.json"
 hash = "a5c5e16296168faecb2ddee3d2b186769f8cb961ad95c2e857e13a37ac30fc04"
 
@@ -838,7 +822,7 @@ hash = "84b75e4cf0c4a174a1890d2c0ad2b0e9ad32470d68f914b8b29366ef3b0bc8c1"
 
 [[files]]
 file = "config/structurify.json"
-hash = "1353c69cd97e46b238e330ac4126bfd7c1bb54bac75d052474c967f9ea874670"
+hash = "f1deb1e704bbb1b5117c4fb970cd55087073afc79c9abfc3e81534baa52da755"
 
 [[files]]
 file = "config/supplementaries-client.toml"
@@ -1577,7 +1561,7 @@ metafile = true
 
 [[files]]
 file = "mods/ntgl.pw.toml"
-hash = "7932fbacc370edc6fd2577784800fd3d8baf7ceffa7d8ef0ac927ec13a62f16a"
+hash = "942cfe73dab167575181675bbc75b68f1484ea68df831d412df588d05d01fbcf"
 metafile = true
 
 [[files]]
