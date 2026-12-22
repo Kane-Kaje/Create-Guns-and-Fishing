@@ -838,7 +838,7 @@ hash = "84b75e4cf0c4a174a1890d2c0ad2b0e9ad32470d68f914b8b29366ef3b0bc8c1"
 
 [[files]]
 file = "config/structurify.json"
-hash = "fd03102598e9b547bd7ddc7f96e8eeb32cee0e0c8aa2f78eed9828ff0d245341"
+hash = "1353c69cd97e46b238e330ac4126bfd7c1bb54bac75d052474c967f9ea874670"
 
 [[files]]
 file = "config/supplementaries-client.toml"
@@ -1238,6 +1238,16 @@ metafile = true
 [[files]]
 file = "mods/create-structures-arise.pw.toml"
 hash = "9350dd8e10fd4c1f573d97c993b966fa912b032525859942280c0a15b76c52f8"
+metafile = true
+
+[[files]]
+file = "mods/create-structures-overhaul.pw.toml"
+hash = "9f2fdce619f9aaaa62e1b649513058a82f1993c7050241fe39075e3438d6e456"
+metafile = true
+
+[[files]]
+file = "mods/create-transmission.pw.toml"
+hash = "663f6f9ee22b3f7ce9f84542842319249fb28ca5a5e26039575834f1ea602d68"
 metafile = true
 
 [[files]]

@@ -283,7 +283,14 @@
     {
       "name": "supplementaries:galleons",
       "frequency": 0.75
-    }
+    },
+	{
+	  "name": "create_structures_overhaul:structures",
+      "spacing": 160,
+      "separation": 45,
+      "frequency": 0.20,
+      "override_global_spacing_and_separation_modifier": true
+	}
   ],
   "structure_template_pools": []
 }
