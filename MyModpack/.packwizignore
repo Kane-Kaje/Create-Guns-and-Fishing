@@ -11,3 +11,9 @@ logs/
 crash-reports/
 screenshots/
 saves/
+resourcepacks/.index/
+config/spark/tmp/
+config/spark/tmp-client/
+config/sodium-fingerprint.json
+config/structurify_dump*.json
+config/structurify_backup_*.json

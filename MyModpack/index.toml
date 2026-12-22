@@ -785,10 +785,6 @@ file = "config/sodium-extra.properties"
 hash = "ab259e2369fc503c0cd905ec9b57b5867f4dbd249edf7a2b52193b36ffbcdeab"
 
 [[files]]
-file = "config/sodium-fingerprint.json"
-hash = "a8330ee1f6b629e03a50c56206e3b9043f628e8d9bdbf58dcd9f06d343bbc6de"
-
-[[files]]
 file = "config/sodium-mixins.properties"
 hash = "35d3939d1bc306839c6ad538803288b3d2bc8a2dfed4948eae569d540d6b8058"
 
@@ -817,14 +813,6 @@ file = "config/spark/config.json"
 hash = "b071042d4a9730310e33e26d1d9a28f2012c52aa512b7c5110b496dcd8fd17aa"
 
 [[files]]
-file = "config/spark/tmp-client/about.txt"
-hash = "d7514c0ddb6ae8611a281527bf04ca6cbcea1fa21758534fdcd08ed0f51c19c0"
-
-[[files]]
-file = "config/spark/tmp/about.txt"
-hash = "d7514c0ddb6ae8611a281527bf04ca6cbcea1fa21758534fdcd08ed0f51c19c0"
-
-[[files]]
 file = "config/sparsestructures.json5"
 hash = "c7ff25e068dca32f204035cdadc463d6c94e097d22aba40fb11a6dc20df4f4ba"
 
@@ -846,7 +834,7 @@ hash = "84b75e4cf0c4a174a1890d2c0ad2b0e9ad32470d68f914b8b29366ef3b0bc8c1"
 
 [[files]]
 file = "config/structurify.json"
-hash = "7240f006cc3dce3152eb77c8f8d9c13df57069257fe8cb8c53a30450d43f9a20"
+hash = "fd03102598e9b547bd7ddc7f96e8eeb32cee0e0c8aa2f78eed9828ff0d245341"
 
 [[files]]
 file = "config/supplementaries-client.toml"
@@ -1830,41 +1818,6 @@ metafile = true
 [[files]]
 file = "mods/zume.pw.toml"
 hash = "b96097ff8491ed9e70da1f96b0e25d1c637710e6ff1333ca9c58f77b0b2d33bd"
-metafile = true
-
-[[files]]
-file = "resourcepacks/.index/ender-dragon-reborn.pw.toml"
-hash = "d1c312b8041dd742b133b0e232952d12e79b67c841cdb11f499c1be9d7422ffe"
-metafile = true
-
-[[files]]
-file = "resourcepacks/.index/fresh-animations-extensions.pw.toml"
-hash = "9b287fb16df6f1cfad07827b2cc43f3e8b17012cf6a6227136ffe8bb1493377f"
-metafile = true
-
-[[files]]
-file = "resourcepacks/.index/fresh-animations.pw.toml"
-hash = "082812b432f60dd2234ffb0ad5f35a2c1bb2292e20784d25a50cc1f891c0a0cc"
-metafile = true
-
-[[files]]
-file = "resourcepacks/.index/immersive-interfaces-mod-support-unofficial.pw.toml"
-hash = "3a7ad1ad05e74e07a859d1674b4fa8162ec091c4b4e7a6aad25236e0bbfd7d94"
-metafile = true
-
-[[files]]
-file = "resourcepacks/.index/jellie-cake.pw.toml"
-hash = "ad27125cfcd91d5e16da023a2063189af303f572ccff616fb8a0cca623922413"
-metafile = true
-
-[[files]]
-file = "resourcepacks/.index/more-mob-variants-fresh-animations-addon.pw.toml"
-hash = "d8bb68375fa569e6861cc5dd6c5d741f48a93ca618da37c13d1cb1eaf9f3a266"
-metafile = true
-
-[[files]]
-file = "resourcepacks/.index/shrimps-immersive-interfaces.pw.toml"
-hash = "1204c0a4afd9db977ca0bfcf0bb0ac12d2d3b9d3cbb1607d09af4d4e67e88922"
 metafile = true
 
 [[files]]
