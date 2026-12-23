@@ -418,6 +418,10 @@
 {
   "name": "betterfortresses:fortress",
   "placement_attempts": 2
+},
+{
+  "name": "minecraft:mineshafts",
+  "frequency": 0.002
 }
   ],
   "structure_template_pools": []

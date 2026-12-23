@@ -822,7 +822,7 @@ hash = "84b75e4cf0c4a174a1890d2c0ad2b0e9ad32470d68f914b8b29366ef3b0bc8c1"
 
 [[files]]
 file = "config/structurify.json"
-hash = "796d60160cb81fb7a442f7fb2cf6ca14afbeef704d966d63921d7842a2ad5ba7"
+hash = "00146b526d548d4559bbb2e3f0d0e2a979cde8ef1145faa88dd641f263ab9f15"
 
 [[files]]
 file = "config/supplementaries-client.toml"
@@ -1294,6 +1294,11 @@ hash = "c46a3d3afb51f2faaef31ebf12ff5918867c9519b04afd70e3bf65271a0f1501"
 metafile = true
 
 [[files]]
+file = "mods/easier-sleeping.pw.toml"
+hash = "1cc36aa66a79331a43df56328cb1f87d72b98f4037ea59a3719f58eb20f194c4"
+metafile = true
+
+[[files]]
 file = "mods/easy-anvils.pw.toml"
 hash = "acc4ff2e2e52d119f45c0ea453ae73cf01eb733d62fdc1bb9c778a9d8fbfd9fa"
 metafile = true
@@ -1655,11 +1660,6 @@ metafile = true
 [[files]]
 file = "mods/signpost.pw.toml"
 hash = "e47a2d0ac8ca03be35e7979102c962a70741045d8f1d4cc469d775cf8b27cab6"
-metafile = true
-
-[[files]]
-file = "mods/sleep.pw.toml"
-hash = "517652ed1d63c6e2feaba0577378856a827e87991343004c17d157fbafa3caf3"
 metafile = true
 
 [[files]]
