@@ -1013,6 +1013,10 @@ file = "config/zume.json5"
 hash = "851e5ad57d4f7de295b888c3d897ca4a79600a2771f46f7b2d0f912cce1184b2"
 
 [[files]]
+file = "datapacks/Gunsmithing_Balance.zip"
+hash = "95cc9af999c3c3825c03de6f97a6d7feaa650ef135ecb288d59e8698009bb297"
+
+[[files]]
 file = "datapacks/Vanilla structure update 1.21.zip"
 hash = "9edb7d4935732636539cff94333df789473600d9a3a04f93b3df15b05ca1f6ef"
 
@@ -1396,7 +1400,7 @@ metafile = true
 
 [[files]]
 file = "mods/fwa.pw.toml"
-hash = "31ddf0ed13a354d96361dd0232a950b63235992a978de7b62715f69f0472f476"
+hash = "5cb0fee9ac71abdbf93795aa9383f224916b47fd2d9a92df7be9c31a716a2ac4"
 metafile = true
 
 [[files]]
@@ -1526,7 +1530,7 @@ metafile = true
 
 [[files]]
 file = "mods/modernfix.pw.toml"
-hash = "1fe4e7d1bccbba19136c7b7e108d83bd6082d3dbd6dbc0d80f8f9995ab6ce6c4"
+hash = "0fb88137b7610b0400798961bbd9af93a9ec839ad87a90e2cdb17e022ca3e27a"
 metafile = true
 
 [[files]]
