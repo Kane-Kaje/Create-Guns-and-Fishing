@@ -28,7 +28,11 @@
     {
       "name": "minecraft:village_taiga",
       "enable_flatness_check": true
-    }
+    },
+	{
+	  "name": "betterfortresses:fortress",
+	  "exclude_from_overlap_prevention": true
+	}
   ],
   "structure_sets": [
 	{
@@ -409,6 +413,10 @@
 },
 {
   "name": "terralith:rubble",
+  "placement_attempts": 2
+},
+{
+  "name": "betterfortresses:fortress",
   "placement_attempts": 2
 }
   ],
