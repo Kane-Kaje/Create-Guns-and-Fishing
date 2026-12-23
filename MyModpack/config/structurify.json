@@ -3,7 +3,7 @@
   "config_datetime": "2026-12-21_13-35-19",
   "general": {
     "prevent_structure_overlap": true,
-    "overlap_padding": 4,
+    "overlap_padding": 1,
     "enable_global_spacing_and_separation_modifier": true,
     "global_spacing_and_separation_modifier": 1.4
   },
