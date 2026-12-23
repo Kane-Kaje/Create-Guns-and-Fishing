@@ -822,7 +822,7 @@ hash = "84b75e4cf0c4a174a1890d2c0ad2b0e9ad32470d68f914b8b29366ef3b0bc8c1"
 
 [[files]]
 file = "config/structurify.json"
-hash = "6eedb50d3de6c8321c48311b1ea258ecdc0567910fa1f46194f0fe1b7c55490d"
+hash = "7b5b467634c90b8ee34c2e1a63d209dbcb9fb7605f1bcb2bb5614f504df16271"
 
 [[files]]
 file = "config/supplementaries-client.toml"
@@ -1655,6 +1655,11 @@ metafile = true
 [[files]]
 file = "mods/signpost.pw.toml"
 hash = "e47a2d0ac8ca03be35e7979102c962a70741045d8f1d4cc469d775cf8b27cab6"
+metafile = true
+
+[[files]]
+file = "mods/sleep.pw.toml"
+hash = "517652ed1d63c6e2feaba0577378856a827e87991343004c17d157fbafa3caf3"
 metafile = true
 
 [[files]]

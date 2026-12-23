@@ -3,9 +3,9 @@
   "config_datetime": "2026-12-21_13-35-19",
   "general": {
     "prevent_structure_overlap": true,
-    "overlap_padding": 1,
+    "overlap_padding": 0,
     "enable_global_spacing_and_separation_modifier": true,
-    "global_spacing_and_separation_modifier": 1.4
+    "global_spacing_and_separation_modifier": 1.3
   },
   "structure_namespaces": [],
   "structures": [
@@ -33,8 +33,8 @@
   "structure_sets": [
 	{
       "name": "minecraft:end_cities",
-      "spacing": 36,
-      "separation": 20,
+      "spacing": 40,
+      "separation": 30,
       "override_global_spacing_and_separation_modifier": true
     },
     {
@@ -143,122 +143,206 @@
     },
     {
       "name": "olympusmythology:celestial_parthenon",
-      "spacing": 55,
-      "separation": 28,
-      "frequency": 0.5,
+      "spacing": 60,
+      "separation": 35,
+      "frequency": 1,
       "override_global_spacing_and_separation_modifier": true
     },
 	{
       "name": "create_structures_arise:chocolate_pit",
-      "frequency": 0.25
+      "spacing": 140,
+      "separation": 70,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:create_bastion",
-      "frequency": 0.25
+      "spacing": 140,
+      "separation": 80,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:create_copper_statue",
-      "frequency": 0.25
+      "spacing": 180,
+      "separation": 55,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:create_dungeon_base",
-      "frequency": 0.25
+      "spacing": 120,
+      "separation": 100,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:create_ruined_castle",
-      "frequency": 0.25
+      "spacing": 140,
+      "separation": 80,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:createairdrop",
-      "frequency": 0.25
+      "spacing": 120,
+      "separation": 65,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:createcontainer",
-      "frequency": 0.25
+      "spacing": 140,
+      "separation": 65,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:createcushercrane",
-      "frequency": 0.25
+      "spacing": 120,
+      "separation": 65,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:createdesertwell",
-      "frequency": 0.25
+      "spacing": 120,
+      "separation": 55,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:createfluidtank",
-      "frequency": 0.25
+      "spacing": 120,
+      "separation": 55,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:createhouse",
-      "frequency": 0.25
+      "spacing": 120,
+      "separation": 55,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:createlittleman",
-      "frequency": 0.25
+      "spacing": 120,
+      "separation": 55,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:createlosttrainstation",
-      "frequency": 0.25
+      "spacing": 150,
+      "separation": 65,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:createminiskyvillage",
-      "frequency": 0.25
+      "spacing": 150,
+      "separation": 85,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:createmonsterroom",
-      "frequency": 0.25
+      "spacing": 150,
+      "separation": 65,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:createoldruine",
-      "frequency": 0.25
+      "spacing": 180,
+      "separation": 55,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:createpickaxestatue",
-      "frequency": 0.25
+      "spacing": 180,
+      "separation": 55,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:createwitchhut",
-      "frequency": 0.25
+      "spacing": 180,
+      "separation": 55,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:crimsite_tower",
-      "frequency": 0.25
+      "spacing": 150,
+      "separation": 90,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:darkcastle",
-      "frequency": 0.25
+      "spacing": 150,
+      "separation": 95,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:deadlordshouse",
-      "frequency": 0.25
+      "spacing": 160,
+      "separation": 50,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:honey_pit",
-      "frequency": 0.25
+      "spacing": 120,
+      "separation": 70,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:minetrain",
-      "frequency": 0.25
+      "spacing": 120,
+      "separation": 65,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:obsidiantemple",
-      "frequency": 0.25
+      "spacing": 160,
+      "separation": 65,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:pillager_boat",
-      "frequency": 0.25
+      "spacing": 150,
+      "separation": 50,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:pillagersteampunkairship",
-      "frequency": 0.25
+      "spacing": 150,
+      "separation": 65,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:towerofochrum",
-      "frequency": 0.25
+      "spacing": 160,
+      "separation": 80,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
     {
       "name": "create_structures_arise:windmill",
-      "frequency": 0.25
+      "spacing": 180,
+      "separation": 55,
+      "frequency": 0.8,
+      "override_global_spacing_and_separation_modifier": true
     },
 	{
       "name": "terralith:mage",
@@ -285,12 +369,48 @@
       "frequency": 0.75
     },
 	{
-	  "name": "create_structures_overhaul:structures",
-      "spacing": 105,
-      "separation": 40,
-      "frequency": 0.2,
+      "name": "create_structures_overhaul:structures",
+      "spacing": 75,
+      "separation": 30,
+      "frequency": 1,
       "override_global_spacing_and_separation_modifier": true
-	}
+    },
+	{
+  "name": "minecraft:villages",
+  "placement_attempts": 2
+},
+{
+  "name": "minecraft:desert_pyramids",
+  "placement_attempts": 1
+},
+{
+  "name": "minecraft:jungle_temples",
+  "placement_attempts": 1
+},
+{
+  "name": "minecraft:igloos",
+  "placement_attempts": 2
+},
+{
+  "name": "structory:ruin",
+  "placement_attempts": 2
+},
+{
+  "name": "structory:ruin_quiet",
+  "placement_attempts": 2
+},
+{
+  "name": "structory:mid_rare_ruin",
+  "placement_attempts": 2
+},
+{
+  "name": "terralith:regular",
+  "placement_attempts": 1
+},
+{
+  "name": "terralith:rubble",
+  "placement_attempts": 2
+}
   ],
   "structure_template_pools": []
 }
