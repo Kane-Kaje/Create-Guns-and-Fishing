@@ -822,7 +822,7 @@ hash = "84b75e4cf0c4a174a1890d2c0ad2b0e9ad32470d68f914b8b29366ef3b0bc8c1"
 
 [[files]]
 file = "config/structurify.json"
-hash = "f1deb1e704bbb1b5117c4fb970cd55087073afc79c9abfc3e81534baa52da755"
+hash = "6eedb50d3de6c8321c48311b1ea258ecdc0567910fa1f46194f0fe1b7c55490d"
 
 [[files]]
 file = "config/supplementaries-client.toml"
@@ -838,11 +838,11 @@ hash = "a3440b61fdcd1dabfd525863005b3da7b281aab793a9a15ffa94d69b34f46449"
 
 [[files]]
 file = "config/tarotcards/tarotcards.toml"
-hash = "9d8e7a59547e2c9c56eca7f0361e685965bdac7837930eca9ecffb86cfd4f968"
+hash = "09fc03bd65239bdb17e3206d2569103cb003ff026b8bda8b27c403fc97e47263"
 
 [[files]]
 file = "config/tectonic.json"
-hash = "6425c042c34f48308583d8d94a0fa9308b910f0abd14269a8c0435f853065a09"
+hash = "d3491a3e6798befbc6083e410fcd56b5133edacff2eb340463095dc9a40259e3"
 
 [[files]]
 file = "config/terraintool-client.properties"
@@ -890,7 +890,7 @@ hash = "31e78df15ea394de05862d3b24c5031ea3eddf102cd117834f62acd3491314e6"
 
 [[files]]
 file = "config/waystones-common.toml"
-hash = "092f85fe5725165c772353be3bfcd190d75685865781ae5abb51bd8e0ba43f02"
+hash = "50a9686219a36b64f148c1e1cd10ac2d4147473ea9778d71f969c7cfa7c24474"
 
 [[files]]
 file = "config/witherreincarnated/client.toml"
