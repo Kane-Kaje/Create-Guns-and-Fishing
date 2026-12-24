@@ -1753,11 +1753,6 @@ hash = "68a81c62f2ffffa4c1c50fbf34b31005f6fa468ca9252868a2086b3e484e043e"
 metafile = true
 
 [[files]]
-file = "mods/turbo-for-distant-horizons.pw.toml"
-hash = "48dad3d008e36cffd9be4e9e786370f8d8ab440541cc5bf7c55a8ba4fd582d3c"
-metafile = true
-
-[[files]]
 file = "mods/vercte-satchels.pw.toml"
 hash = "d46f17e142400a31ef825735478f04542c3f1f4922a94aeb5358a2fc9d2c3fcc"
 metafile = true
