@@ -822,7 +822,7 @@ hash = "84b75e4cf0c4a174a1890d2c0ad2b0e9ad32470d68f914b8b29366ef3b0bc8c1"
 
 [[files]]
 file = "config/structurify.json"
-hash = "00146b526d548d4559bbb2e3f0d0e2a979cde8ef1145faa88dd641f263ab9f15"
+hash = "4749c2b1f73ec010b1e6a45627005eba23a92796354dbc05c7dd7297aa445984"
 
 [[files]]
 file = "config/supplementaries-client.toml"
